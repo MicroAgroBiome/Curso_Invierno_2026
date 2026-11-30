@@ -9,10 +9,8 @@ El libro tiene tres tipos de capítulo:
 | Tipo | Capítulos | Cómo se trabaja |
 |---|---|---|
 | **Actividad interactiva** | 1 · [Mapa del tesoro](mapa_del_tesoro.qmd) <br> 3 · [Pruebas de hipótesis](pruebas_hipotesis.qmd) | Se abre una página web desde el capítulo. No hay que escribir código |
-| **Lección con notebook** | 2 · [Introducción a los datos](intro_datos.qmd) <br> 4 · [Técnicas de clustering](clustering.qmd) | El capítulo explica los conceptos y muestra los resultados esperados; el **notebook de Jupyter** es donde escribes y ejecutas el código |
+| **Lección con notebook** | 2 · [Introducción a los datos](intro_datos.qmd) <br> 4 · [Transformación composicional](composicional.qmd) <br> 5 · [Técnicas de clustering](clustering.qmd) <br> 6 · [Redes y TDA](tda.qmd) | El capítulo explica los conceptos y muestra los resultados esperados; el **notebook de Jupyter** es donde escribes y ejecutas el código |
 | **Proyecto** | [Proyecto del curso](proyecto.qmd) | Página de referencia para el trabajo en equipo de toda la semana, con su propio notebook inicial |
-
-: Falta agregar los capítulos de transformación composicional (martes) y de redes y TDA (viernes).
 
 En las lecciones con notebook, las figuras del libro **son las salidas del mismo notebook** que vas a ejecutar: si tu resultado se ve distinto al del libro, algo cambió en el camino (y vale la pena preguntar).
 
@@ -132,7 +130,7 @@ La agenda completa de la semana está en [Información general → Agenda](index
 
 Lo que se ve en vivo es justo lo que el proyecto necesita el lunes: cargar los datos, limpiarlos, revisar la profundidad y calcular la diversidad α.
 
-### Jueves 3 · Técnicas de clustering
+### Miércoles 2 · Técnicas de clustering
 
 | Bloque | Contenido | Tiempo |
 |---|:---:|---|
@@ -158,8 +156,8 @@ Cada notebook es **independiente**: vuelve a cargar los datos y repite la limpie
 flowchart LR
     D[("Datos del curso<br/>75 metagenomas")] --> L1["Lunes<br/>Introducción a los datos"]
     L1 -->|"conteos limpios,<br/>metadatos"| L3["Martes<br/>Transformación composicional"]
-    D --> L2["Jueves<br/>Clustering"]
-    L2 -.->|"distancias,<br/>clusters"| L4["Viernes<br/>Redes y TDA"]
+    D --> L2["Miércoles<br/>Clustering"]
+    L2 -.->|"distancias,<br/>clusters"| L4["Jueves<br/>Redes y TDA"]
     P[("Datos del proyecto<br/>41 metagenomas de maíz")] --> PR["Proyecto<br/>todos los días"]
 ```
 

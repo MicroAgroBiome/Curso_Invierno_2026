@@ -42,23 +42,23 @@ Todo el equipo trabaja con los mismos datos y la misma pregunta:
 |---|---|---|
 | 1 | Exploración y control de calidad | Lunes 30 |
 | 2 | Transformación composicional | Martes 1 |
-| 3 | Comparación entre comunidades | Jueves 3 |
-| 4 | Análisis topológico | Viernes 4 |
+| 3 | Comparación entre comunidades | Miércoles 2 |
+| 4 | Análisis topológico | Jueves 3 |
 
 - **Todos** hacen todos los pasos en su propia copia del notebook: así practican lo de cada sesión.
 - **Las conclusiones** se discuten y se escriben entre todo el equipo.
-- **Un solo notebook integrado:** el viernes, el equipo junta las cuatro partes en un notebook común (en una carpeta compartida de Google Drive). 
+- **Un solo notebook integrado:** el jueves, el equipo junta las cuatro partes en un notebook común (en una carpeta compartida de Google Drive). 
 
 ## Qué hacer cada día
 
-Cada sesión agrega una parte al proyecto, usando lo que se vio ese día. **La última media hora a una hora de cada sesión es tiempo de proyecto**, con los instructores disponibles para resolver dudas. El miércoles 2 no hay sesión: es buen momento para que cada pareja avance en su parte.
+Cada sesión agrega una parte al proyecto, usando lo que se vio ese día. **La última media hora a una hora de cada sesión es tiempo de proyecto**, con los instructores disponibles para resolver dudas. El viernes 4 no hay sesión: es buen momento para que cada pareja avance en su parte.
 
 | Día | Parte del proyecto | Herramientas de |
 |---|---|---|
 | **Lunes 30** (18:00–18:30) | Formar parejas · **Exploración y control de calidad:** dimensiones, profundidad de secuenciación, ADN humano, limpieza (solo Bacteria y Archaea), composición por filo, diversidad α por estudio | [Introducción a los datos](intro_datos.qmd) |
 | **Martes 1** (17:30–18:30) | **Transformación composicional** de los datos y su efecto en el análisis | Sesión de transformación composicional |
-| **Jueves 3** (17:30–18:30) | **Comparación entre comunidades:** Bray-Curtis, PCoA (coloreado por estudio y por país), PERMANOVA y la figura de distancias entre pares (mismo estudio / otro estudio del mismo país / otro país) | [Técnicas de clustering](clustering.qmd) |
-| **Viernes 4** (17:30–18:30) | **Análisis topológico** de las muestras · **Integración** del notebook · **Conclusiones** | Sesión de redes y TDA |
+| **Miércoles 2** (17:30–18:30) | **Comparación entre comunidades:** Bray-Curtis, PCoA (coloreado por estudio y por país), PERMANOVA y la figura de distancias entre pares (mismo estudio / otro estudio del mismo país / otro país) | [Técnicas de clustering](clustering.qmd) |
+| **Jueves 3** (17:30–18:30) | **Análisis topológico** de las muestras · **Integración** del notebook · **Conclusiones** | Sesión de redes y TDA |
 | **Sábado 5** (9:00–12:30) | **Presentación** del equipo (10 min) | |
 
 : Avance del proyecto por sesión.
