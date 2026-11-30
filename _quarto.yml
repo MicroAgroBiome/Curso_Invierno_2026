@@ -9,6 +9,22 @@ project:
 book:
   title: "MicroAgroBiome"
   author:
+    - name: Nelly Sélem Mojica
+      degrees: PhD
+      url: https://matmor.unam.mx/personal/investigadores/nselem
+      email: nselem@matmor.unam.mx
+      affiliations:
+        - name: Centro de Ciencias Matemáticas, UNAM Campus Morelia
+          country: Mexico
+          url: https://matmor.unam.mx/
+    - name: Rafael Pérez-Estrada
+      degrees: MC
+      url: https://www.linkedin.com/in/rafa-pe/
+      email: rafaelpe@matmor.unam.mx
+      affiliations:
+        - name: ENES-Morelia, UNAM
+          country: Mexico
+          url: https://www.enesmorelia.unam.mx/
     - name: Haydeé Peruyero
       degrees: PhD
       url: https://haydeeperuyero.github.io/
@@ -18,15 +34,6 @@ book:
         - name: ENES-Juriquilla, UNAM
           country: Mexico
           url: https://www.enesjuriquilla.unam.mx/?page_id=11292 
-    - name: Evelia Coss
-      degrees: PhD
-      url: https://eveliacoss.github.io/ 
-      orcid: 0000-0002-7087-2977
-      email: ecosnav@gmail.com
-      affiliations:
-        - name: ENES-Juriquilla, UNAM
-          country: Mexico
-          url: https://www.enesjuriquilla.unam.mx/  
     - name: David Alberto García Estrada
       degrees: MC
       url: https://davidalberto.github.io/
