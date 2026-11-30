@@ -298,7 +298,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#agenda" id="toc-agenda" class="nav-link" data-scroll-target="#agenda">Agenda</a>
   <ul>
   <li><a href="#lunes-30-introducción-a-los-datos" id="toc-lunes-30-introducción-a-los-datos" class="nav-link" data-scroll-target="#lunes-30-introducción-a-los-datos">Lunes 30 · Introducción a los datos</a></li>
-  <li><a href="#jueves-3-técnicas-de-clustering" id="toc-jueves-3-técnicas-de-clustering" class="nav-link" data-scroll-target="#jueves-3-técnicas-de-clustering">Jueves 3 · Técnicas de clustering</a></li>
+  <li><a href="#miércoles-2-técnicas-de-clustering" id="toc-miércoles-2-técnicas-de-clustering" class="nav-link" data-scroll-target="#miércoles-2-técnicas-de-clustering">Miércoles 2 · Técnicas de clustering</a></li>
   </ul></li>
   <li><a href="#continuidad-entre-sesiones" id="toc-continuidad-entre-sesiones" class="nav-link" data-scroll-target="#continuidad-entre-sesiones">Continuidad entre sesiones</a></li>
   <li><a href="#si-algo-falla" id="toc-si-algo-falla" class="nav-link" data-scroll-target="#si-algo-falla">Si algo falla</a></li>
@@ -333,7 +333,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="cómo-está-organizado-el-material">Cómo está organizado el material</h2>
 <p>El libro tiene tres tipos de capítulo:</p>
 <table class="caption-top table">
-<caption>Falta agregar los capítulos de transformación composicional (martes) y de redes y TDA (viernes).</caption>
 <thead>
 <tr class="header">
 <th>Tipo</th>
@@ -349,7 +348,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><strong>Lección con notebook</strong></td>
-<td>2 · <a href="./intro_datos.html">Introducción a los datos</a> <br> 4 · <a href="./clustering.html">Técnicas de clustering</a></td>
+<td>2 · <a href="./intro_datos.html">Introducción a los datos</a> <br> 4 · <a href="./composicional.html">Transformación composicional</a> <br> 5 · <a href="./clustering.html">Técnicas de clustering</a> <br> 6 · <a href="./tda.html">Redes y TDA</a></td>
 <td>El capítulo explica los conceptos y muestra los resultados esperados; el <strong>notebook de Jupyter</strong> es donde escribes y ejecutas el código</td>
 </tr>
 <tr class="odd">
@@ -554,8 +553,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p>Lo que se ve en vivo es justo lo que el proyecto necesita el lunes: cargar los datos, limpiarlos, revisar la profundidad y calcular la diversidad α.</p>
 </section>
-<section id="jueves-3-técnicas-de-clustering" class="level3">
-<h3 class="anchored" data-anchor-id="jueves-3-técnicas-de-clustering">Jueves 3 · Técnicas de clustering</h3>
+<section id="miércoles-2-técnicas-de-clustering" class="level3">
+<h3 class="anchored" data-anchor-id="miércoles-2-técnicas-de-clustering">Miércoles 2 · Técnicas de clustering</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 27%">
@@ -646,8 +645,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre class="mermaid mermaid-js">flowchart LR
     D[("Datos del curso&lt;br/&gt;75 metagenomas")] --&gt; L1["Lunes&lt;br/&gt;Introducción a los datos"]
     L1 --&gt;|"conteos limpios,&lt;br/&gt;metadatos"| L3["Martes&lt;br/&gt;Transformación composicional"]
-    D --&gt; L2["Jueves&lt;br/&gt;Clustering"]
-    L2 -.-&gt;|"distancias,&lt;br/&gt;clusters"| L4["Viernes&lt;br/&gt;Redes y TDA"]
+    D --&gt; L2["Miércoles&lt;br/&gt;Clustering"]
+    L2 -.-&gt;|"distancias,&lt;br/&gt;clusters"| L4["Jueves&lt;br/&gt;Redes y TDA"]
     P[("Datos del proyecto&lt;br/&gt;41 metagenomas de maíz")] --&gt; PR["Proyecto&lt;br/&gt;todos los días"]
 </pre>
 </div>
