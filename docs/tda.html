@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>6&nbsp; Uso de Análisis Topológico de Datos (TDA) en datos Biológicos – MicroAgroBiome</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -59,7 +65,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -89,19 +94,19 @@ div.csl-indent {
 <link href="./logos/MicroAgroBiome.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-8c2d46cedc6697989d0e438fc92c576b.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0109f0e7b6ffa9bd332c051c1db14944.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-8c2d46cedc6697989d0e438fc92c576b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2c9d96db24c38c24a52ca798e0d3df39.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-910b0c9c99883b2e35c5c024ee8da49f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2c9d96db24c38c24a52ca798e0d3df39.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-06843bcf713c2c5f0bdcac5de3d60a13.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-7a58dfcef299af05c4d2e54ada8d77a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-06843bcf713c2c5f0bdcac5de3d60a13.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-692052bdf416b5eef34a942f983bedb9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-2a2af9e04d9f8b6b66c378de9b09d621.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-692052bdf416b5eef34a942f983bedb9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/videojs/video.min.js"></script>
 <link href="site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -136,7 +141,7 @@ div.csl-indent {
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -168,17 +173,17 @@ window.Quarto = {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tda.html"><strong>Día 4</strong></a></li><li class="breadcrumb-item"><a href="./tda.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Uso de Análisis Topológico de Datos (TDA) en datos Biológicos</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tda.html"><strong>Día 4</strong></a></li><li class="breadcrumb-item"><a href="./tda.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Uso de Análisis Topológico de Datos (TDA) en datos Biológicos</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -189,7 +194,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sitio web">
     <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
       <a href="./index.html" class="sidebar-logo-link">
       <img src="./logos/MicroAgroBiome.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
@@ -252,13 +257,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Día 1</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><strong>Día 1</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mapa_del_tesoro.html" class="sidebar-item-text sidebar-link">
@@ -281,30 +283,24 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Día 2</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label"><strong>Día 2</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./composicional.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Pendiente</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Transformación composicional</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Día 3</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label"><strong>Día 3</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./clustering.html" class="sidebar-item-text sidebar-link">
@@ -315,13 +311,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Día 4</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label"><strong>Día 4</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tda.html" class="sidebar-item-text sidebar-link active">
@@ -336,7 +329,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
@@ -368,9 +361,9 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tda.html"><strong>Día 4</strong></a></li><li class="breadcrumb-item"><a href="./tda.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Uso de Análisis Topológico de Datos (TDA) en datos Biológicos</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tda.html"><strong>Día 4</strong></a></li><li class="breadcrumb-item"><a href="./tda.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Uso de Análisis Topológico de Datos (TDA) en datos Biológicos</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Uso de Análisis Topológico de Datos (TDA) en datos Biológicos</span></h1>
 </div>
@@ -454,7 +447,7 @@ window.Quarto = {
 <section id="cargar-los-datos" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="cargar-los-datos"><span class="header-section-number">6.1</span> Cargar los datos</h2>
 <p>Trabajamos con <strong>75 metagenomas de rizósfera</strong> de cultivos de tres familias de plantas (Poaceae, Solanaceae y Fabaceae; 25 muestras de cada una), provenientes de <strong>19 estudios</strong> publicados. Son un subconjunto de la base de datos MicroAgroBiome <span class="citation" data-cites="aguilar2026">(<a href="#ref-aguilar2026" role="doc-biblioref">Aguilar et&nbsp;al. 2026</a>)</span> (<a href="https://agrobiom.matmor.unam.mx" class="uri">https://agrobiom.matmor.unam.mx</a>). La celda de <strong>Setup</strong> del notebook descarga y prepara los archivos; después los cargamos:</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-cargar-datos">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-cargar-datos">
 <div id="l4-cargar-datos" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-25T17:21:14.422123Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-25T17:21:14.421933Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-25T17:21:14.482915Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-25T17:21:14.481944Z&quot;}}" data-execution_count="4">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -506,7 +499,7 @@ window.Quarto = {
 </div>
 <p><code>abundance_table</code> tiene una fila por muestra y una columna por género; <code>metadata_df</code>, una fila por muestra y una columna por cada dato que conocemos de ella.</p>
 <p>La tabla de conteo de abundancias se muestra a continuación:</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-mostrar-tabla-conteo">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-mostrar-tabla-conteo">
 <div id="cell-l4-mostrar-tabla-conteo" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-25T17:21:14.484931Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-25T17:21:14.484746Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-25T17:21:14.504351Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-25T17:21:14.503401Z&quot;}}" data-execution_count="5">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -677,7 +670,7 @@ window.Quarto = {
 </div>
 </div>
 <p>La tabla de taxonomías se muestra a continuación:</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-mostrar-tabla-taxonomia">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-mostrar-tabla-taxonomia">
 <div id="cell-l4-mostrar-tabla-taxonomia" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-25T17:21:14.506171Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-25T17:21:14.505969Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-25T17:21:14.513582Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-25T17:21:14.512679Z&quot;}}" data-execution_count="6">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -757,7 +750,7 @@ window.Quarto = {
 </div>
 </div>
 <p>La tabla de metadatos se muestra a continuación:</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-mostrar-tabla-metadata">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-mostrar-tabla-metadata">
 <div id="cell-l4-mostrar-tabla-metadata" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-25T17:21:14.514990Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-25T17:21:14.514826Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-25T17:21:14.529433Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-25T17:21:14.528466Z&quot;}}" data-execution_count="7">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -953,7 +946,7 @@ window.Quarto = {
 </div>
 </div>
 <p>Notemos que las muestras pertenecen a 11 plantas: <em>tomate, maíz, soya, cacahuate, entre otras</em>. Puedes ver la distribución de las muestras por planta con el siguiente código:</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-distribucion-muestras-por-planta">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-distribucion-muestras-por-planta">
 <div id="cell-l4-distribucion-muestras-por-planta" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-25T17:21:14.531269Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-25T17:21:14.531089Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-25T17:21:14.728892Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-25T17:21:14.728297Z&quot;}}" data-execution_count="8">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -971,7 +964,7 @@ window.Quarto = {
 </div>
 </div>
 <p>siendo el tomate la planta con más muestras, de las cuales al menos 20 provienen de un país conocido, ver:</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-distribucion-muestras-tomate-por-pais">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-distribucion-muestras-tomate-por-pais">
 <div id="cell-l4-distribucion-muestras-tomate-por-pais" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-25T17:21:14.730888Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-25T17:21:14.730711Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-25T17:21:14.743569Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-25T17:21:14.742934Z&quot;}}" data-execution_count="9">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -1039,7 +1032,7 @@ window.Quarto = {
 <p>Para comparar perfiles de composición, normalizamos <strong>cada muestra por separado</strong>:</p>
 <p><span class="math display">\[\text{abundancia relativa} = \frac{\text{conteo del taxón}}{\text{suma de conteos de esa muestra}}.\]</span></p>
 <p>Agrupamos características con la misma etiqueta de género; las etiquetas ausentes se conservan como <code>Sin asignar</code>. En estas gráficas, <code>Otros géneros</code> representa la abundancia que no está entre los 10 principales.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-abundancias-relativas-por-genero-tomate">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-abundancias-relativas-por-genero-tomate">
 <div id="cell-l4-abundancias-relativas-por-genero-tomate" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-25T17:21:14.744854Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-25T17:21:14.744646Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-25T17:21:14.984169Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-25T17:21:14.983309Z&quot;}}" data-execution_count="10">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -1107,7 +1100,7 @@ window.Quarto = {
 <section id="perfiles-de-las-muestras-de-tomate-por-país" class="level3" data-number="6.2.1">
 <h3 data-number="6.2.1" class="anchored" data-anchor-id="perfiles-de-las-muestras-de-tomate-por-país"><span class="header-section-number">6.2.1</span> Perfiles de las muestras de tomate por país</h3>
 <p>Veamos la distribución de abundancias de los 10 generos más abundantes en las muestras de tomate, agrupadas por país:</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-top10-generos-tomate">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-top10-generos-tomate">
 <div id="cell-l4-top10-generos-tomate" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-25T17:21:14.986231Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-25T17:21:14.986020Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-25T17:21:15.342361Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-25T17:21:15.341624Z&quot;}}" data-execution_count="11">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -1192,7 +1185,7 @@ window.Quarto = {
 <p><span class="math display">\[D_{BC}(p, q) = \frac{\sum |p_i - q_i|}{\sum (p_i + q_i)},\]</span></p>
 <p>cuando las abundancias relativas están normalizadas a 1. Esta función varía entre 0 (muestras idénticas) y 1 (muestras completamente diferentes). Cabe resaltar, que la disimilitud de Bray-Curtis no es una métrica de distancia en el sentido estricto, ya que no cumple con la desigualdad triangular. Sin embargo, es ampliamente utilizada en ecología y microbiología para comparar comunidades biológicas.</p>
 <p>Calcularemos la matriz de Bray-Curtis para los datos de abundancia de los microorganismos presentes en las muestras de Tomate, y mostrando las agrupaciones de las muestras según el continente de origen.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-bray-curtis-tomate">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-bray-curtis-tomate">
 <div id="cell-l4-bray-curtis-tomate" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-25T17:21:15.344115Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-25T17:21:15.343882Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-25T17:21:15.810723Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-25T17:21:15.807677Z&quot;}}" data-execution_count="12">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -1298,7 +1291,7 @@ Saved to: resultados/tda/Distancia_Bray-curtis/Heatmap/tomato_samples_by_country
 </div>
 <p>Esto nos permitirá observar cómo varía la diversidad microbiana según el continente y cómo se relaciona con la especie de planta y el tipo de microorganismo presente en cada muestra. Del heatmap podemos observar que las muestras de tomate provenientes de diferentes continentes presentan patrones de abundancia similares, lo que sugiere que la diversidad microbiana en estas muestras está influenciada por factores ambientales y geográficos.</p>
 <p>Una vez que tenemos la matriz de Bray-Curtis, podemos construir un grafo de similitud de microorganismos en las muestras de Tomate, donde los nodos representan los diferentes microorganismos y las aristas representan la coocurrencia entre ellos. Esto nos permitirá observar cómo se relacionan los diferentes microorganismos presentes en las muestras de Tomate y cómo varía la diversidad microbiana según el continente y la especie de planta.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-red-similitud">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-red-similitud">
 <div id="cell-l4-red-similitud" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-25T17:21:15.812548Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-25T17:21:15.812336Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-25T17:21:16.075253Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-25T17:21:16.074416Z&quot;}}" data-execution_count="13">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -1448,7 +1441,7 @@ Saved to: resultados/tda/Grafos/Tomato/tomato_braycurtis_similarity_graph.png</c
 <p>A simple vista, no podemos determinar cuál es la estructura de la red de similitud que describe mejor la relación entre las muestras de tomate y esto es debido a la dependencia de la red con el umbral de disimilitud que se utiliza para construirla (recordemos, que inicialmente fue 0.2).</p>
 <p>Una forma de analizar estas relaciones es a través de la <strong>topología de la red</strong>, que nos permite identificar patrones y estructuras en los datos que no son evidentes a simple vista. Para ello, podemos utilizar técnicas de <em>Análisis Topológico de Datos (TDA)</em>, que nos permiten estudiar la forma de los datos y cómo se relacionan entre sí.</p>
 <p>El TDA nos permite identificar <strong>componentes conectados</strong>, <strong>ciclos</strong> y otras estructuras topológicas en la red de similitud, lo que nos ayuda a entender mejor cómo se relacionan las diferentes muestras de tomate y cómo varía la diversidad microbiana según el continente y la especie de planta.</p>
-<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="figures/PersistentHomology.mp4"></video></div>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="figures/PersistentHomology.mp4"></video></div>
 <section id="introducción-al-tda" class="level4">
 <h4 class="anchored" data-anchor-id="introducción-al-tda">Introducción al TDA</h4>
 <p>Para estudiar datos usando la topología, necesitamos construir un objeto matemático que nos permita capturar información sobre la forma de los datos. Los datos son cúmulos de puntos en <span class="math inline">\(\mathbb{R}^n\)</span>, y los complejos simpliciales son una forma de construir un objeto topológico a partir de estos puntos.</p>
@@ -1468,7 +1461,7 @@ Saved to: resultados/tda/Grafos/Tomato/tomato_braycurtis_similarity_graph.png</c
 </div>
 <p>Una forma construir un complejo simplicial a partir de un conjunto de puntos es mediante el <strong>complejo de Vietoris-Rips</strong>. Este complejo se construye a partir de un conjunto de puntos y un parámetro <span class="math inline">\(\varepsilon\)</span>, que determina la distancia máxima entre los puntos para que se consideren conectados.</p>
 <p><span class="math display">\[ \text{VR}_\varepsilon(X) = \{ \sigma \subseteq X : d(x_i, x_j) \leq \varepsilon \text{ para todos } x_i, x_j \in \sigma \}\]</span></p>
-<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="figures/VietorisRipsDemo.mp4"></video></div>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="figures/VietorisRipsDemo.mp4"></video></div>
 <p>Sin embargo, tenemos el mismo problema con la red de similitud: la estructura del complejo simplicial depende del parámetro <span class="math inline">\(\varepsilon\)</span>. Para resolver esto, podemos utilizar <strong>filtraciones</strong>, que nos permiten estudiar cómo cambia la topología de los datos a medida que variamos el parámetro <span class="math inline">\(\varepsilon\)</span>.</p>
 <p>Una <em>filtración</em> es una secuencia de complejos simpliciales <span class="math inline">\(\{K_\varepsilon\}_{\varepsilon \geq 0}\)</span>, donde cada complejo <span class="math inline">\(K_\varepsilon\)</span> está contenido en el siguiente <span class="math inline">\(K_{\varepsilon'}\)</span> para <span class="math inline">\(\varepsilon &lt; \varepsilon'\)</span>. Esto nos permite estudiar cómo cambian las estructuras topológicas a medida que aumentamos el parámetro <span class="math inline">\(\varepsilon\)</span>.</p>
 <div class="quarto-figure quarto-figure-center">
@@ -1491,9 +1484,9 @@ Saved to: resultados/tda/Grafos/Tomato/tomato_braycurtis_similarity_graph.png</c
 </figure>
 </div>
 <p>Este diagrama nos permite identificar el tipo de estructuras topológicas. Ver ejemplos en:</p>
-<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="figures/PersistentHomology.mp4"></video></div>
+<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="figures/PersistentHomology.mp4"></video></div>
 <p>Para realizar el análisis topológico (homología persistente) de la red de similitud, utilizaremos la función</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-TDA-create_complex">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-TDA-create_complex">
 <div id="l4-tda-create_complex" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-25T17:21:16.077042Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-25T17:21:16.076884Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-25T17:21:16.081722Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-25T17:21:16.080873Z&quot;}}" data-execution_count="14">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -1536,7 +1529,7 @@ Saved to: resultados/tda/Grafos/Tomato/tomato_braycurtis_similarity_graph.png</c
 </div>
 </div>
 <p>Esta función nos permite construir un complejo simplicial Vietoris-Rips a partir de la matriz de disimilitud de Bray-Curtis y calcular la homología persistente de la red de similitud. La función devuelve un objeto que contiene la información sobre los complejos simpliciales y los diagramas de persistencia. A continuación, presentamos los diagramas obtenidos de esta función para las muestras de tomate:</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-TDA-braycurtis-tomato">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-TDA-braycurtis-tomato">
 <div id="l4-tda-braycurtis-tomato" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-25T17:21:16.083535Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-25T17:21:16.083379Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-25T17:21:16.366853Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-25T17:21:16.365965Z&quot;}}" data-execution_count="15">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -1610,7 +1603,7 @@ Persistence barcode saved to: resultados/tda/Diagramas_Persistencia/persistence_
 </ul>
 <p>Estas matrices son <strong>disimilitudes construidas para explorar filtraciones</strong>, no distancias métricas en general. El valor 1 para asociaciones de signo contrario o nulas significa que la arista entra al final de la filtración, no que exista una relación biológica.</p>
 <p>Antes de Calcular los grafos de co-ocurrencia, ocupamos definir algunas funciones auxiliares que nos permitirán realizar los cálculos de manera más eficiente y organizada. Estas funciones incluirán la creación de matrices de correlación de Spearmen, matriz de valores P, y traducción de correlación a distancia para poder construir los grafos.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-spearman-corr-matrix">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-spearman-corr-matrix">
 <div id="l4-spearman-corr-matrix" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-25T17:21:16.376031Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-25T17:21:16.375870Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-25T17:21:16.380353Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-25T17:21:16.379541Z&quot;}}" data-execution_count="17">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -1640,7 +1633,7 @@ Persistence barcode saved to: resultados/tda/Diagramas_Persistencia/persistence_
 </details>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-corr_to_distance">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-corr_to_distance">
 <div id="l4-corr_to_distance" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-25T17:21:16.381793Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-25T17:21:16.381647Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-25T17:21:16.386447Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-25T17:21:16.385441Z&quot;}}" data-execution_count="18">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -1673,7 +1666,7 @@ Persistence barcode saved to: resultados/tda/Diagramas_Persistencia/persistence_
 </div>
 </div>
 <p>Por ejemplo, aquí se muestran las matrices de distancias calculadas a partir de la correlación de Spearman para el país <code>South Africa</code>:</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-plot-corr-distance-matrices-south-africa">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-plot-corr-distance-matrices-south-africa">
 <div id="cell-l4-plot-corr-distance-matrices-south-africa" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-25T17:21:16.408823Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-25T17:21:16.408673Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-25T17:21:16.903712Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-25T17:21:16.903020Z&quot;}}" data-execution_count="20">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -1723,7 +1716,7 @@ Saved to: resultados/tda/Corr_Spearman/South_Africa/Heatmap/tomato_south_africa_
 <h2 data-number="6.5" class="anchored" data-anchor-id="construcción-de-grafos-de-coocurrencia-por-país"><span class="header-section-number">6.5</span> Construcción de Grafos de Coocurrencia por País</h2>
 <p>Se representa una arista si <span class="math inline">\(d \leq 0.3\)</span> (equivale a <span class="math inline">\(|\rho|\geq 0.7\)</span> para la versión absoluta). El umbral es ilustrativo y las aristas <strong>no se interpretan como interacciones</strong>. Usamos las mismas posiciones para los géneros en todos los países, para no sugerir diferencias por el algoritmo de dibujo.</p>
 <p>En el siguiente código, se construyen los grafos de coocurrencia para <em>South Africa</em>, mostrando las relaciones absolutas, positivas y negativas entre los géneros microbianos presentes en las muestras de tomate. Cada nodo representa un género microbiano y cada arista representa una relación de coocurrencia entre dos géneros.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-coocurrence_graphs">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-coocurrence_graphs">
 <div id="cell-l4-coocurrence_graphs" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-25T17:21:16.917309Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-25T17:21:16.917128Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-25T17:21:17.199955Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-25T17:21:17.198959Z&quot;}}" data-execution_count="22">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -1877,7 +1870,7 @@ Generated correlation networks for 1 countries.</code></pre>
 <h3 data-number="6.5.1" class="anchored" data-anchor-id="tda-en-grafos-de-coocurrencia"><span class="header-section-number">6.5.1</span> TDA en Grafos de Coocurrencia</h3>
 <p>De nuevo, nuestras observaciones iniciales de los grafos de coocurrencia dependen del umbral elegido para construirlos. Para obtener una visión más completa de la estructura topológica de los datos, podemos aplicar técnicas de Análisis Topológico de Datos (TDA) a los grafos de coocurrencia.</p>
 <p>Tomemos como ejemplo a los datos de <code>South Africa</code>. Calculamos el diagrama de persistencia para los grafos de coocurrencia absoluta, positiva y negativa, utilizando filtraciones basadas en la disimilitud calculada a partir de la correlación de Spearman.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-TDA-corr-distance-matrices-south-africa">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-TDA-corr-distance-matrices-south-africa">
 <div id="l4-tda-corr-distance-matrices-south-africa" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-25T17:21:17.201824Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-25T17:21:17.201640Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-25T17:21:17.922974Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-25T17:21:17.922146Z&quot;}}" data-execution_count="23">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -1979,9 +1972,9 @@ Generated persistence diagrams for 3 distance matrices using 10 top genera.</cod
 <section id="comparación-de-diagramas-de-persistencia-entre-países" class="level2" data-number="6.6">
 <h2 data-number="6.6" class="anchored" data-anchor-id="comparación-de-diagramas-de-persistencia-entre-países"><span class="header-section-number">6.6</span> Comparación de Diagramas de Persistencia entre Países</h2>
 <p>¿La topología de la red de un país difiere de la de otro? Uno pensaría que conociendo las estructuras topológicas de los grafos de coocurrencia de cada país podríamos compararlas directamente y obtener conclusiones sobre la similitud ecológica entre los países. En TDA, la <em>distancia de Wasserstein</em> es una métrica que nos permite comparar diagramas de persistencia y cuantificar la diferencia entre ellos. Esta distancia se calcula como el costo mínimo de transformar un diagrama de persistencia en otro, considerando tanto la posición de los puntos como su multiplicidad.</p>
-<div class="quarto-video"><video id="video_shortcode_videojs_video4" class="video-js vjs-default-skin vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="figures/WassersteinDistance.mp4"></video></div>
+<div class="quarto-video"><video id="video_shortcode_videojs_video4" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title=""><source src="figures/WassersteinDistance.mp4"></video></div>
 <p>La distancia de Wasserstein compara diagramas de persistencia; <strong>no mide directamente similitud ecológica</strong>. Usamos solo puntos con muerte finita (en <span class="math inline">\(H_0\)</span> existe una componente esencial con muerte infinita). Comparamos únicamente países con el mismo conjunto de géneros y la misma transformación de correlación. Las distancias calculadas son descriptivas y no constituyen pruebas de significación. Con pocos datos, incluso estas comparaciones pueden ser muy inestables.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-wasserstein-distance">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/tda.ipynb" data-notebook-title="Redes y análisis topológico de comunidades microbianas de la rizosfera del tomate (versión 2)" data-notebook-cellid="cell-l4-wasserstein-distance">
 <div id="l4-wasserstein-distance" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-25T17:21:17.924890Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-25T17:21:17.924747Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-25T17:21:17.932507Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-25T17:21:17.931819Z&quot;}}" data-execution_count="24">
 <details open="" class="code-fold">
 <summary>Código</summary>
@@ -2134,9 +2127,9 @@ Generated persistence diagrams for 3 distance matrices using 10 top genera.</cod
 </ul>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-aguilar2026" class="csl-entry" role="listitem">
-Aguilar, César, Fernando Fontove-Herrera, Anton Pashkov, David A. García-Estrada, Haydeé Contreras-Peruyero, Shaday Guerrero-Flores, Obed Ramírez-Sánchez, y Nelly Sélem-Mojica. 2026. <span>«<span>MicroAgroBiome</span>: a toolkit for exploring specialized metabolism and ecological interactions in rhizosphere microbiomes of cultivated crops»</span>. <em>Nucleic Acids Research</em> 54 (D1): D1743-52. <a href="https://doi.org/10.1093/nar/gkaf1083">https://doi.org/10.1093/nar/gkaf1083</a>.
+Aguilar, César, Fernando Fontove-Herrera, Anton Pashkov, et&nbsp;al. 2026. <span>«<span>MicroAgroBiome</span>: a toolkit for exploring specialized metabolism and ecological interactions in rhizosphere microbiomes of cultivated crops»</span>. <em>Nucleic Acids Research</em> 54 (D1): D1743-52. <a href="https://doi.org/10.1093/nar/gkaf1083">https://doi.org/10.1093/nar/gkaf1083</a>.
 </div>
 </div>
 </section>
@@ -2221,7 +2214,8 @@ Aguilar, César, Fernando Fontove-Herrera, Anton Pashkov, David A. García-Estra
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -2230,8 +2224,69 @@ Aguilar, César, Fernando Fontove-Herrera, Anton Pashkov, David A. García-Estra
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -2245,6 +2300,7 @@ Aguilar, César, Fernando Fontove-Herrera, Anton Pashkov, David A. García-Estra
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -2407,44 +2463,54 @@ Aguilar, César, Fernando Fontove-Herrera, Anton Pashkov, David A. García-Estra
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -2543,7 +2609,10 @@ Aguilar, César, Fernando Fontove-Herrera, Anton Pashkov, David A. García-Estra
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
       <a href="./clustering.html" class="pagination-link" aria-label="Técnicas de clustering">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Técnicas de clustering</span></span>

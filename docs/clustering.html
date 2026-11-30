@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>5&nbsp; Técnicas de clustering – MicroAgroBiome</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -70,19 +76,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="./logos/MicroAgroBiome.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-8c2d46cedc6697989d0e438fc92c576b.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0109f0e7b6ffa9bd332c051c1db14944.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-8c2d46cedc6697989d0e438fc92c576b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2c9d96db24c38c24a52ca798e0d3df39.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-910b0c9c99883b2e35c5c024ee8da49f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2c9d96db24c38c24a52ca798e0d3df39.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-06843bcf713c2c5f0bdcac5de3d60a13.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-7a58dfcef299af05c4d2e54ada8d77a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-06843bcf713c2c5f0bdcac5de3d60a13.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-692052bdf416b5eef34a942f983bedb9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-2a2af9e04d9f8b6b66c378de9b09d621.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-692052bdf416b5eef34a942f983bedb9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -118,7 +124,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -150,17 +156,17 @@ window.Quarto = {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./clustering.html"><strong>Día 3</strong></a></li><li class="breadcrumb-item"><a href="./clustering.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Técnicas de clustering</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./clustering.html"><strong>Día 3</strong></a></li><li class="breadcrumb-item"><a href="./clustering.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Técnicas de clustering</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -171,7 +177,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sitio web">
     <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
       <a href="./index.html" class="sidebar-logo-link">
       <img src="./logos/MicroAgroBiome.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
@@ -234,13 +240,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Día 1</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><strong>Día 1</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mapa_del_tesoro.html" class="sidebar-item-text sidebar-link">
@@ -263,30 +266,24 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Día 2</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label"><strong>Día 2</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./composicional.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Pendiente</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Transformación composicional</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Día 3</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label"><strong>Día 3</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./clustering.html" class="sidebar-item-text sidebar-link active">
@@ -297,13 +294,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Día 4</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label"><strong>Día 4</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tda.html" class="sidebar-item-text sidebar-link">
@@ -318,7 +312,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
@@ -351,9 +345,9 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./clustering.html"><strong>Día 3</strong></a></li><li class="breadcrumb-item"><a href="./clustering.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Técnicas de clustering</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./clustering.html"><strong>Día 3</strong></a></li><li class="breadcrumb-item"><a href="./clustering.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Técnicas de clustering</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Técnicas de clustering</span></h1>
 </div>
@@ -445,6 +439,7 @@ window.Quarto = {
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">flowchart LR
     A["Abundancias relativas&lt;br/&gt;75 muestras × géneros"] --&gt; B["Matriz de distancias&lt;br/&gt;Bray-Curtis"]
     B --&gt; C["PCoA&lt;br/&gt;mapa de las muestras"]
@@ -459,7 +454,7 @@ window.Quarto = {
 </div>
 </div>
 <p>Empezamos repasando el capítulo <em>Introducción a los datos</em>: como la profundidad de secuenciación varía muchísimo entre muestras, no comparamos conteos crudos sino <strong>abundancias relativas</strong>, en las que cada muestra suma 1.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-relativa">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-relativa">
 <div id="cell-l2-relativa" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:44:54.856433Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:44:54.856356Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:44:54.860746Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:44:54.860404Z&quot;}}" data-tags="[&quot;teclear&quot;,&quot;estado&quot;]" data-execution_count="5">
 <details class="code-fold">
 <summary>Código</summary>
@@ -513,7 +508,7 @@ BC(A, B) = \frac{\sum_i |a_i - b_i|}{\sum_i (a_i + b_i)}
 </ol>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-distancias">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-distancias">
 <div id="cell-l2-distancias" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:44:54.864534Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:44:54.864466Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:44:54.872511Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:44:54.872060Z&quot;}}" data-tags="[&quot;teclear&quot;,&quot;estado&quot;]" data-execution_count="7">
 <details class="code-fold">
 <summary>Código</summary>
@@ -586,7 +581,7 @@ BC(A, B) = \frac{\sum_i |a_i - b_i|}{\sum_i (a_i + b_i)}
 </div>
 </div>
 <p>La matriz es <strong>simétrica</strong> y tiene <strong>ceros en la diagonal</strong>. La mayoría de los pares tiene distancias bajas (<a href="#fig-l2-distancias" class="quarto-xref">Figura&nbsp;<span>5.1</span></a>): en general las comunidades se parecen bastante, y las distancias altas corresponden a unas pocas muestras muy distintas del resto.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-distancias">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-distancias">
 <div id="cell-fig-l2-distancias" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:44:54.875603Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:44:54.875531Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:44:54.954795Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:44:54.954558Z&quot;}}" data-execution_count="9">
 <details class="code-fold">
 <summary>Ver el código</summary>
@@ -656,7 +651,7 @@ Figura&nbsp;5.1: Distribución de las distancias de Bray-Curtis entre todos los 
 <li>El porcentaje de cada eje indica qué fracción de la variación total representa.</li>
 <li>Es el equivalente del PCA, pero parte de <strong>cualquier</strong> matriz de distancias (aquí, Bray-Curtis).</li>
 </ul>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-pcoa">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-pcoa">
 <div id="cell-l2-pcoa" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:44:55.007894Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:44:55.007719Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:44:55.064026Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:44:55.063587Z&quot;}}" data-tags="[&quot;teclear&quot;,&quot;estado&quot;]" data-execution_count="12">
 <details class="code-fold">
 <summary>Código</summary>
@@ -690,7 +685,7 @@ dtype: float64</code></pre>
 <p>¿Esperas que las muestras se agrupen por <strong>familia de planta</strong>, por <strong>estudio</strong>, o que no haya grupos claros?</p>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-pcoa">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-pcoa">
 <div id="cell-fig-l2-pcoa" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:44:55.065257Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:44:55.065147Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:44:55.257020Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:44:55.255584Z&quot;}}" data-execution_count="13">
 <details class="code-fold">
 <summary>Ver el código</summary>
@@ -758,7 +753,7 @@ Figura&nbsp;5.2: PCoA sobre Bray-Curtis: las mismas muestras coloreadas por fami
 </tr>
 </tbody>
 </table>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-linkage">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-linkage">
 <div id="cell-l2-linkage" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:44:55.263677Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:44:55.263605Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:44:55.266974Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:44:55.266439Z&quot;}}" data-tags="[&quot;teclear&quot;,&quot;estado&quot;]" data-execution_count="15">
 <details class="code-fold">
 <summary>Código</summary>
@@ -776,7 +771,7 @@ Figura&nbsp;5.2: PCoA sobre Bray-Curtis: las mismas muestras coloreadas por fami
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-dendrograma">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-dendrograma">
 <div id="cell-fig-l2-dendrograma" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:44:55.268283Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:44:55.268201Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:44:55.418394Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:44:55.418163Z&quot;}}" data-execution_count="16">
 <details class="code-fold">
 <summary>Ver el código</summary>
@@ -816,7 +811,7 @@ Figura&nbsp;5.3: Dendrograma con enlace promedio (etiqueta = estudio; color = fa
 <section id="el-dendrograma-junto-a-la-matriz-de-distancias" class="level3" data-number="5.4.2">
 <h3 data-number="5.4.2" class="anchored" data-anchor-id="el-dendrograma-junto-a-la-matriz-de-distancias"><span class="header-section-number">5.4.2</span> El dendrograma junto a la matriz de distancias</h3>
 <p>Reordenar la matriz de distancias según el dendrograma muestra los grupos como <strong>bloques oscuros</strong> de muestras muy parecidas (<a href="#fig-l2-clustermap" class="quarto-xref">Figura&nbsp;<span>5.4</span></a>). Las franjas de color indican la familia y el estudio de cada muestra.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-clustermap">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-clustermap">
 <div id="cell-fig-l2-clustermap" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:44:55.420527Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:44:55.420434Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:44:55.595800Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:44:55.595025Z&quot;}}" data-execution_count="17">
 <details class="code-fold">
 <summary>Ver el código</summary>
@@ -848,7 +843,7 @@ Figura&nbsp;5.4: Matriz de distancias reordenada según el dendrograma, con fran
 <section id="de-árbol-a-clusters" class="level3" data-number="5.4.3">
 <h3 data-number="5.4.3" class="anchored" data-anchor-id="de-árbol-a-clusters"><span class="header-section-number">5.4.3</span> De árbol a clusters</h3>
 <p>Para obtener <strong>clusters</strong> “cortamos” el árbol a la altura que deja el número de grupos que pedimos. Revisa siempre <strong>cuántas muestras</strong> cae en cada cluster: un grupo de 3 muestras y otro de 69 no es lo mismo que tres grupos de 25.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-fcluster">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-fcluster">
 <div id="cell-l2-fcluster" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:44:55.597055Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:44:55.596963Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:44:55.602407Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:44:55.602044Z&quot;}}" data-tags="[&quot;teclear&quot;,&quot;estado&quot;]" data-execution_count="18">
 <details class="code-fold">
 <summary>Código</summary>
@@ -865,7 +860,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 </div>
 <p>La <strong>correlación cofenética</strong> mide qué tan fielmente el dendrograma conserva las distancias originales (más cerca de 1 = mejor). Sirve para comparar métodos de enlace.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-cofenetica">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-cofenetica">
 <div id="cell-l2-cofenetica" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:44:55.603919Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:44:55.603832Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:44:55.606201Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:44:55.605950Z&quot;}}" data-tags="[&quot;teclear&quot;,&quot;estado&quot;]" data-execution_count="19">
 <details class="code-fold">
 <summary>Código</summary>
@@ -931,7 +926,7 @@ Name: count, dtype: int64</code></pre>
 <li><strong>Negativa:</strong> probablemente está en el grupo equivocado.</li>
 </ul>
 <p>Probamos varios valores de <em>k</em> y comparamos la silhouette promedio (<a href="#fig-l2-eleccion-k" class="quarto-xref">Figura&nbsp;<span>5.5</span></a>).</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-eleccion-k">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-eleccion-k">
 <div id="cell-fig-l2-eleccion-k" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:44:57.171753Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:44:57.171663Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:44:57.215689Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:44:57.215142Z&quot;}}" data-execution_count="23">
 <details class="code-fold">
 <summary>Ver el código</summary>
@@ -969,7 +964,7 @@ Figura&nbsp;5.5: Silhouette promedio de k-means para k = 2 a 8.
 <p>Con el mejor <em>k</em> según la silhouette, ¿los grupos tendrán tamaños <strong>parecidos</strong> (unas 25 muestras cada uno) o muy <strong>desiguales</strong>?</p>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-kmeans">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-kmeans">
 <div id="cell-l2-kmeans" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:44:57.217245Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:44:57.217150Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:44:57.248833Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:44:57.248567Z&quot;}}" data-tags="[&quot;teclear&quot;,&quot;estado&quot;]" data-execution_count="24">
 <details class="code-fold">
 <summary>Código</summary>
@@ -982,7 +977,7 @@ Figura&nbsp;5.5: Silhouette promedio de k-means para k = 2 a 8.
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-kmeans">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-kmeans">
 <div id="cell-fig-l2-kmeans" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:44:57.251989Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:44:57.251876Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:44:57.321055Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:44:57.320419Z&quot;}}" data-execution_count="25">
 <details class="code-fold">
 <summary>Ver el código</summary>
@@ -1009,7 +1004,7 @@ Figura&nbsp;5.6: Clusters de k-means sobre las dos primeras coordenadas del PCoA
 </div>
 </div>
 <p>El promedio esconde detalle: el <strong>diagrama de silhouette</strong> muestra una barra por muestra, agrupadas por cluster (<a href="#fig-l2-silhouette" class="quarto-xref">Figura&nbsp;<span>5.7</span></a>).</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-silhouette">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-silhouette">
 <div id="cell-fig-l2-silhouette" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:44:57.322616Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:44:57.322530Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:44:57.387436Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:44:57.386780Z&quot;}}" data-execution_count="26">
 <details class="code-fold">
 <summary>Ver el código</summary>
@@ -1094,7 +1089,7 @@ Figura&nbsp;5.7: Diagrama de silhouette: una barra por muestra, agrupadas por cl
 <section id="concordancia-entre-clusters-y-etiquetas" class="level3" data-number="5.6.1">
 <h3 data-number="5.6.1" class="anchored" data-anchor-id="concordancia-entre-clusters-y-etiquetas"><span class="header-section-number">5.6.1</span> Concordancia entre clusters y etiquetas</h3>
 <p>El <strong>índice de Rand ajustado</strong> (ARI) mide qué tanto coinciden dos agrupaciones: <strong>1</strong> = idénticas, <strong>~0</strong> = como al azar.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-ari">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-ari">
 <div id="cell-l2-ari" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:44:57.405265Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:44:57.405182Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:44:57.420737Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:44:57.420281Z&quot;}}" data-tags="[&quot;teclear&quot;]" data-execution_count="30">
 <details class="code-fold">
 <summary>Código</summary>
@@ -1107,7 +1102,7 @@ Figura&nbsp;5.7: Diagrama de silhouette: una barra por muestra, agrupadas por cl
 </div>
 </div>
 <p>La misma comparación para los dos métodos y las tres variables (<a href="#tbl-l2-ari" class="quarto-xref">Tabla&nbsp;<span>5.1</span></a>):</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-tbl-l2-ari">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-tbl-l2-ari">
 <div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:44:57.421902Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:44:57.421826Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:44:57.428683Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:44:57.428383Z&quot;}}" data-execution_count="31">
 <details class="code-fold">
 <summary>Ver el código</summary>
@@ -1118,7 +1113,7 @@ Figura&nbsp;5.7: Diagrama de silhouette: una barra por muestra, agrupadas por cl
 <span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>}).<span class="bu">round</span>(<span class="dv">3</span>)</span>
 <span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>ari_table</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-l2-ari" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:44:57.421902Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:44:57.421826Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:44:57.428683Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:44:57.428383Z&quot;}}" data-execution_count="31">
+<div id="tbl-l2-ari" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="31" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:44:57.421902Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:44:57.421826Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:44:57.428683Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:44:57.428383Z&quot;}}">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-l2-ari-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Tabla&nbsp;5.1: Índice de Rand ajustado entre los clusters y tres variables del metadato.
@@ -1128,7 +1123,7 @@ Tabla&nbsp;5.1: Índice de Rand ajustado entre los clusters y tres variables del
 <div>
 
 
-<table class="dataframe do-not-create-environment cell caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1182,7 +1177,7 @@ Tabla&nbsp;5.1: Índice de Rand ajustado entre los clusters y tres variables del
 <p>¿Qué variable explicará <strong>más</strong> variación entre comunidades: la familia de planta, el país o el estudio? ¿Y cuál <strong>menos</strong>?</p>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-permanova">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-permanova">
 <div id="cell-l2-permanova" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:44:57.429612Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:44:57.429541Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:45:02.188774Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:45:02.188544Z&quot;}}" data-tags="[&quot;teclear&quot;]" data-execution_count="32">
 <details class="code-fold">
 <summary>Código</summary>
@@ -1202,7 +1197,7 @@ Name: PERMANOVA results, dtype: object</code></pre>
 </div>
 </div>
 <p><code>permanova()</code> da el estadístico pseudo-F y el valor <em>p</em>; a partir de ellos calculamos el R² y el R² ajustado para las tres variables (<a href="#tbl-l2-permanova" class="quarto-xref">Tabla&nbsp;<span>5.2</span></a>):</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-tbl-l2-permanova">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-tbl-l2-permanova">
 <div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:45:02.193973Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:45:02.193882Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:45:18.033142Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:45:18.032633Z&quot;}}" data-tags="[&quot;estado&quot;]" data-execution_count="34">
 <details class="code-fold">
 <summary>Ver el código</summary>
@@ -1212,7 +1207,7 @@ Name: PERMANOVA results, dtype: object</code></pre>
 <span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>permanova_table[<span class="st">"grupos"</span>] <span class="op">=</span> permanova_table[<span class="st">"grupos"</span>].astype(<span class="bu">int</span>)</span>
 <span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>permanova_table.<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="tbl-l2-permanova" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:45:02.193973Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:45:02.193882Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:45:18.033142Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:45:18.032633Z&quot;}}" data-tags="[&quot;estado&quot;]" data-execution_count="34">
+<div id="tbl-l2-permanova" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:45:02.193973Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:45:02.193882Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:45:18.033142Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:45:18.032633Z&quot;}}" data-execution_count="34" data-tags="[&quot;estado&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-l2-permanova-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Tabla&nbsp;5.2: PERMANOVA (Bray-Curtis, 75 muestras): variación explicada por cada variable.
@@ -1222,7 +1217,7 @@ Tabla&nbsp;5.2: PERMANOVA (Bray-Curtis, 75 muestras): variación explicada por c
 <div>
 
 
-<table class="dataframe do-not-create-environment cell caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1272,7 +1267,7 @@ Tabla&nbsp;5.2: PERMANOVA (Bray-Curtis, 75 muestras): variación explicada por c
 <section id="distancias-entre-pares-qué-acerca-a-dos-muestras" class="level3" data-number="5.6.3">
 <h3 data-number="5.6.3" class="anchored" data-anchor-id="distancias-entre-pares-qué-acerca-a-dos-muestras"><span class="header-section-number">5.6.3</span> Distancias entre pares: ¿qué acerca a dos muestras?</h3>
 <p>Una pregunta directa, sin clusters: dos muestras <strong>de la misma familia</strong>, ¿están más cerca que dos de familias distintas? ¿Y dos <strong>del mismo estudio</strong>? Clasificamos todos los pares de muestras según lo que comparten (<a href="#fig-l2-pares" class="quarto-xref">Figura&nbsp;<span>5.8</span></a>).</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-pares">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-pares">
 <div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:45:18.034297Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:45:18.034193Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:45:18.098358Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:45:18.097751Z&quot;}}" data-execution_count="35">
 <details class="code-fold">
 <summary>Ver el código</summary>
@@ -1302,7 +1297,7 @@ Tabla&nbsp;5.2: PERMANOVA (Bray-Curtis, 75 muestras): variación explicada por c
 <span id="cb34-24"><a href="#cb34-24" aria-hidden="true" tabindex="-1"></a>summary.index <span class="op">=</span> [t.replace(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>, <span class="st">", "</span>) <span class="cf">for</span> t <span class="kw">in</span> summary.index]</span>
 <span id="cb34-25"><a href="#cb34-25" aria-hidden="true" tabindex="-1"></a>summary.<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div id="fig-l2-pares" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:45:18.034297Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:45:18.034193Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:45:18.098358Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:45:18.097751Z&quot;}}" data-execution_count="35">
+<div id="fig-l2-pares" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="35" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:45:18.034297Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:45:18.034193Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:45:18.098358Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:45:18.097751Z&quot;}}">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-l2-pares-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display">
@@ -1323,7 +1318,7 @@ Tabla&nbsp;5.2: PERMANOVA (Bray-Curtis, 75 muestras): variación explicada por c
 <div>
 
 
-<table class="dataframe do-not-create-environment caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -1379,7 +1374,7 @@ Figura&nbsp;5.8
 <section id="y-sin-los-casos-atípicos" class="level3" data-number="5.6.4">
 <h3 data-number="5.6.4" class="anchored" data-anchor-id="y-sin-los-casos-atípicos"><span class="header-section-number">5.6.4</span> ¿Y sin los casos atípicos?</h3>
 <p>Revisemos quiénes son las muestras que k-means separó del grupo principal:</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-atipicos">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-l2-atipicos">
 <div id="cell-l2-atipicos" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:45:18.146885Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:45:18.146713Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:45:18.150903Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:45:18.150591Z&quot;}}" data-tags="[&quot;teclear&quot;]" data-execution_count="37">
 <details class="code-fold">
 <summary>Código</summary>
@@ -1472,7 +1467,7 @@ Figura&nbsp;5.8
 </div>
 </div>
 <p>Estas pocas muestras pueden dominar el análisis. Repetimos el PCoA y la PERMANOVA <strong>sin ellas</strong>, para ver qué estructura hay dentro del grupo principal (<a href="#fig-l2-pcoa-sin-atipicos" class="quarto-xref">Figura&nbsp;<span>5.9</span></a>).</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-pcoa-sin-atipicos">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-pcoa-sin-atipicos">
 <div id="cell-fig-l2-pcoa-sin-atipicos" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:45:18.163375Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:45:18.163279Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:45:18.337640Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:45:18.337198Z&quot;}}" data-execution_count="39">
 <details class="code-fold">
 <summary>Ver el código</summary>
@@ -1508,7 +1503,7 @@ Figura&nbsp;5.9: PCoA recalculado sin las muestras atípicas: familia de planta 
 </div>
 </div>
 <p>El mensaje principal de la lección, en una sola figura (<a href="#fig-l2-r2" class="quarto-xref">Figura&nbsp;<span>5.10</span></a>):</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/claude/microagrobiome/curso_inverno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-r2">
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/clustering.ipynb" data-notebook-title="Técnicas de clustering" data-notebook-cellid="cell-fig-l2-r2">
 <div id="cell-fig-l2-r2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-20T17:45:37.670562Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-20T17:45:37.670466Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-20T17:45:37.727981Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-20T17:45:37.727536Z&quot;}}" data-execution_count="41">
 <details class="code-fold">
 <summary>Ver el código</summary>
@@ -1709,7 +1704,8 @@ Figura&nbsp;5.10: R² ajustado de la PERMANOVA por variable, con todas las muest
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1718,8 +1714,69 @@ Figura&nbsp;5.10: R² ajustado de la PERMANOVA por variable, con todas las muest
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1733,6 +1790,7 @@ Figura&nbsp;5.10: R² ajustado de la PERMANOVA por variable, con todas las muest
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1895,44 +1953,54 @@ Figura&nbsp;5.10: R² ajustado de la PERMANOVA por variable, con todas las muest
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -2031,10 +2099,13 @@ Figura&nbsp;5.10: R² ajustado de la PERMANOVA por variable, con todas las muest
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
-      <a href="./composicional.html" class="pagination-link" aria-label="Pendiente">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Pendiente</span></span>
+      <a href="./composicional.html" class="pagination-link" aria-label="Transformación composicional">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Transformación composicional</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

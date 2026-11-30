@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>4&nbsp; Pendiente – MicroAgroBiome</title>
+<title>4&nbsp; Transformación composicional – MicroAgroBiome</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -20,10 +26,64 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
-<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -35,19 +95,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="./logos/MicroAgroBiome.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-8c2d46cedc6697989d0e438fc92c576b.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0109f0e7b6ffa9bd332c051c1db14944.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-8c2d46cedc6697989d0e438fc92c576b.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2c9d96db24c38c24a52ca798e0d3df39.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-910b0c9c99883b2e35c5c024ee8da49f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2c9d96db24c38c24a52ca798e0d3df39.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-06843bcf713c2c5f0bdcac5de3d60a13.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-7a58dfcef299af05c4d2e54ada8d77a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-06843bcf713c2c5f0bdcac5de3d60a13.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-692052bdf416b5eef34a942f983bedb9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-2a2af9e04d9f8b6b66c378de9b09d621.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-692052bdf416b5eef34a942f983bedb9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -75,22 +135,57 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Buscar"
   }
 }</script>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./composicional.html"><strong>Día 2</strong></a></li><li class="breadcrumb-item"><a href="./composicional.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Pendiente</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./composicional.html"><strong>Día 2</strong></a></li><li class="breadcrumb-item"><a href="./composicional.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Transformación composicional</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -101,7 +196,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sitio web">
     <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
       <a href="./index.html" class="sidebar-logo-link">
       <img src="./logos/MicroAgroBiome.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
@@ -164,13 +259,10 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Día 1</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><strong>Día 1</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mapa_del_tesoro.html" class="sidebar-item-text sidebar-link">
@@ -193,30 +285,24 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Día 2</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label"><strong>Día 2</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./composicional.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Pendiente</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Transformación composicional</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Día 3</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label"><strong>Día 3</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./clustering.html" class="sidebar-item-text sidebar-link">
@@ -227,13 +313,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Día 4</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label"><strong>Día 4</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tda.html" class="sidebar-item-text sidebar-link">
@@ -247,15 +330,49 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#la-pregunta-de-la-lección" id="toc-la-pregunta-de-la-lección" class="nav-link active" data-scroll-target="#la-pregunta-de-la-lección"><span class="header-section-number">4.1</span> La pregunta de la lección</a></li>
+  <li><a href="#parte-1-la-transformación-paso-a-paso" id="toc-parte-1-la-transformación-paso-a-paso" class="nav-link" data-scroll-target="#parte-1-la-transformación-paso-a-paso"><span class="header-section-number">4.2</span> Parte 1 · La transformación paso a paso</a>
+  <ul>
+  <li><a href="#el-primer-problema-cada-muestra-se-secuenció-distinto" id="toc-el-primer-problema-cada-muestra-se-secuenció-distinto" class="nav-link" data-scroll-target="#el-primer-problema-cada-muestra-se-secuenció-distinto"><span class="header-section-number">4.2.1</span> El primer problema: cada muestra se secuenció distinto</a></li>
+  <li><a href="#la-solución-cerrar-la-tabla" id="toc-la-solución-cerrar-la-tabla" class="nav-link" data-scroll-target="#la-solución-cerrar-la-tabla"><span class="header-section-number">4.2.2</span> La solución: cerrar la tabla</a></li>
+  <li><a href="#el-segundo-problema-los-ceros" id="toc-el-segundo-problema-los-ceros" class="nav-link" data-scroll-target="#el-segundo-problema-los-ceros"><span class="header-section-number">4.2.3</span> El segundo problema: los ceros</a></li>
+  <li><a href="#paso-1-amalgamar-los-taxones-raros" id="toc-paso-1-amalgamar-los-taxones-raros" class="nav-link" data-scroll-target="#paso-1-amalgamar-los-taxones-raros"><span class="header-section-number">4.2.4</span> Paso 1 · Amalgamar los taxones raros</a></li>
+  <li><a href="#paso-2-recerrar" id="toc-paso-2-recerrar" class="nav-link" data-scroll-target="#paso-2-recerrar"><span class="header-section-number">4.2.5</span> Paso 2 · Recerrar</a></li>
+  <li><a href="#paso-3-sustituir-los-ceros" id="toc-paso-3-sustituir-los-ceros" class="nav-link" data-scroll-target="#paso-3-sustituir-los-ceros"><span class="header-section-number">4.2.6</span> Paso 3 · Sustituir los ceros</a></li>
+  <li><a href="#paso-4-la-transformación-clr" id="toc-paso-4-la-transformación-clr" class="nav-link" data-scroll-target="#paso-4-la-transformación-clr"><span class="header-section-number">4.2.7</span> Paso 4 · La transformación CLR</a></li>
+  <li><a href="#por-qué-el-clr-arregla-el-problema" id="toc-por-qué-el-clr-arregla-el-problema" class="nav-link" data-scroll-target="#por-qué-el-clr-arregla-el-problema"><span class="header-section-number">4.2.8</span> Por qué el CLR arregla el problema</a></li>
+  <li><a href="#resumen-de-la-cadena" id="toc-resumen-de-la-cadena" class="nav-link" data-scroll-target="#resumen-de-la-cadena"><span class="header-section-number">4.2.9</span> Resumen de la cadena</a></li>
+  </ul></li>
+  <li><a href="#parte-2-cambia-algo-acp-y-clasificación" id="toc-parte-2-cambia-algo-acp-y-clasificación" class="nav-link" data-scroll-target="#parte-2-cambia-algo-acp-y-clasificación"><span class="header-section-number">4.3</span> Parte 2 · ¿Cambia algo? ACP y clasificación</a>
+  <ul>
+  <li><a href="#primera-mirada-el-acp" id="toc-primera-mirada-el-acp" class="nav-link" data-scroll-target="#primera-mirada-el-acp"><span class="header-section-number">4.3.1</span> Primera mirada: el ACP</a></li>
+  <li><a href="#clasificar-con-k-vecinos-más-cercanos" id="toc-clasificar-con-k-vecinos-más-cercanos" class="nav-link" data-scroll-target="#clasificar-con-k-vecinos-más-cercanos"><span class="header-section-number">4.3.2</span> Clasificar con k vecinos más cercanos</a></li>
+  <li><a href="#pasa-lo-mismo-con-otros-modelos" id="toc-pasa-lo-mismo-con-otros-modelos" class="nav-link" data-scroll-target="#pasa-lo-mismo-con-otros-modelos"><span class="header-section-number">4.3.3</span> ¿Pasa lo mismo con otros modelos?</a></li>
+  <li><a href="#se-fijó-en-los-taxones-correctos" id="toc-se-fijó-en-los-taxones-correctos" class="nav-link" data-scroll-target="#se-fijó-en-los-taxones-correctos"><span class="header-section-number">4.3.4</span> ¿Se fijó en los taxones correctos?</a></li>
+  </ul></li>
+  <li><a href="#parte-3-caso-real-rizosfera-contra-filosfera" id="toc-parte-3-caso-real-rizosfera-contra-filosfera" class="nav-link" data-scroll-target="#parte-3-caso-real-rizosfera-contra-filosfera"><span class="header-section-number">4.4</span> Parte 3 · Caso real: rizosfera contra filosfera</a>
+  <ul>
+  <li><a href="#tres-revisiones-antes-de-analizar" id="toc-tres-revisiones-antes-de-analizar" class="nav-link" data-scroll-target="#tres-revisiones-antes-de-analizar"><span class="header-section-number">4.4.1</span> Tres revisiones antes de analizar</a></li>
+  <li><a href="#el-acp-con-datos-reales" id="toc-el-acp-con-datos-reales" class="nav-link" data-scroll-target="#el-acp-con-datos-reales"><span class="header-section-number">4.4.2</span> El ACP con datos reales</a></li>
+  <li><a href="#es-real-la-diferencia-permanova" id="toc-es-real-la-diferencia-permanova" class="nav-link" data-scroll-target="#es-real-la-diferencia-permanova"><span class="header-section-number">4.4.3</span> ¿Es real la diferencia? PERMANOVA</a></li>
+  <li><a href="#depende-el-resultado-de-mis-decisiones" id="toc-depende-el-resultado-de-mis-decisiones" class="nav-link" data-scroll-target="#depende-el-resultado-de-mis-decisiones"><span class="header-section-number">4.4.4</span> ¿Depende el resultado de mis decisiones?</a></li>
+  <li><a href="#qué-géneros-cambian" id="toc-qué-géneros-cambian" class="nav-link" data-scroll-target="#qué-géneros-cambian"><span class="header-section-number">4.4.5</span> ¿Qué géneros cambian?</a></li>
+  <li><a href="#lo-que-se-llevan-para-su-subconjunto" id="toc-lo-que-se-llevan-para-su-subconjunto" class="nav-link" data-scroll-target="#lo-que-se-llevan-para-su-subconjunto"><span class="header-section-number">4.4.6</span> Lo que se llevan para su subconjunto</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./composicional.html"><strong>Día 2</strong></a></li><li class="breadcrumb-item"><a href="./composicional.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Pendiente</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./composicional.html"><strong>Día 2</strong></a></li><li class="breadcrumb-item"><a href="./composicional.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Transformación composicional</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Pendiente</span></h1>
+<h1 class="title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Transformación composicional</span></h1>
 </div>
 
 
@@ -272,8 +389,1628 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<blockquote class="blockquote">
+<p><strong>Instructor:</strong> Rafael Pérez-Estrada · ~2 h (día 2, incluye un descanso)</p>
+</blockquote>
+<div class="questions callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Preguntas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>¿Por qué los datos de microbioma solo informan de proporciones y qué problema trae eso?</li>
+<li>¿Cómo se corrige? ¿Qué hace cada paso de la cadena composicional?</li>
+<li>¿Cambia algo en la práctica: en un ACP, en un clasificador, con datos reales?</li>
+</ul>
+</div>
+</div>
+<div class="objectives callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Objetivos
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Al completar esta lección, serás capaz de:</p>
+<ol type="1">
+<li>Explicar por qué la profundidad de secuenciación obliga a <strong>cerrar</strong> la tabla y por qué eso hace <strong>composicionales</strong> a los datos.</li>
+<li>Aplicar la cadena composicional: amalgamar los taxones raros, recerrar, sustituir los ceros y transformar con <strong>CLR</strong>.</li>
+<li>Comprobar que el CLR no depende de cuánto se secuenció cada muestra.</li>
+<li>Comparar un ACP y tres clasificadores con y sin CLR, y explicar por qué la corrección importa más cuanto <strong>menos supervisado</strong> es el método.</li>
+<li>Revisar datos reales antes de sacar conclusiones: duplicados, calidad por grupo, reinos, estudios de origen, sensibilidad a las decisiones y sentido biológico.</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>🧪 Cómo trabajar este capítulo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El capítulo tiene <strong>tres notebooks</strong>, uno por parte. Todas sus celdas ya vienen escritas: las ejecutamos juntos, celda por celda, y las comentamos.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parte</th>
+<th style="text-align: center;">Notebook</th>
+<th>Datos</th>
+<th>Duración</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 · La transformación paso a paso</td>
+<td style="text-align: center;"><a href="https://colab.research.google.com/github/MicroAgroBiome/Curso_Invierno_2026/blob/main/notebooks/composicional_transformacion.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid" alt="Abrir en Colab"></a></td>
+<td>simulados</td>
+<td>~50 min</td>
+</tr>
+<tr class="even">
+<td>2 · ¿Cambia algo? ACP y clasificación</td>
+<td style="text-align: center;"><a href="https://colab.research.google.com/github/MicroAgroBiome/Curso_Invierno_2026/blob/main/notebooks/composicional_clasificacion.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid" alt="Abrir en Colab"></a></td>
+<td>simulados</td>
+<td>~40 min</td>
+</tr>
+<tr class="odd">
+<td>3 · Caso real: rizosfera contra filosfera</td>
+<td style="text-align: center;"><a href="https://colab.research.google.com/github/MicroAgroBiome/Curso_Invierno_2026/blob/main/notebooks/composicional_caso_real.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid" alt="Abrir en Colab"></a></td>
+<td>MicroAgroBiome</td>
+<td>~30 min</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Sin instalar nada:</strong> ábrelos en Google Colab con los botones de la tabla y guarda una copia (<em>Archivo → Guardar una copia en Drive</em>).</li>
+<li><strong>En tu computadora:</strong> descarga la <a href="notebooks/composicional_transformacion.ipynb" download="composicional_transformacion.ipynb">parte 1</a>, la <a href="notebooks/composicional_clasificacion.ipynb" download="composicional_clasificacion.ipynb">parte 2</a> y la <a href="notebooks/composicional_caso_real.ipynb" download="composicional_caso_real.ipynb">parte 3</a>, y ábrelas en VSCode o Jupyter.</li>
+</ul>
+<p>Los tres notebooks son <strong>independientes</strong>: la celda <strong>🔧 Setup</strong> de cada uno prepara el código de apoyo (las funciones de la cadena composicional y de las figuras) y, en la parte 3, descarga los datos. Las partes 1 y 2 generan sus propios datos simulados, así que no necesitas haber terminado los capítulos anteriores. En esta página, el código de las gráficas viene plegado (<em>Ver el código de la gráfica</em>). Si te atrasas, en Colab usa <em>Entorno de ejecución → Ejecutar anteriores</em>.</p>
+</div>
+</div>
+<section id="la-pregunta-de-la-lección" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="la-pregunta-de-la-lección"><span class="header-section-number">4.1</span> La pregunta de la lección</h2>
+<p>En el capítulo <em>Introducción a los datos</em> dividimos cada muestra entre su total para poder comparar muestras secuenciadas a distinta profundidad. Hoy vemos qué precio tiene esa operación y cómo pagarlo.</p>
+<p>Empezamos con datos <strong>simulados</strong>, en los que sabemos qué grupos hay y qué taxones los distinguen, para comprobar que cada paso hace lo que promete. Al final repetimos todo con datos <strong>reales</strong>, donde la respuesta no se conoce.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart LR
+    A["Conteos&lt;br/&gt;muestras × taxones"] --&gt; B["Cerrar&lt;br/&gt;cada fila suma 1"]
+    B --&gt; C["1 · Amalgamar&lt;br/&gt;taxones raros"]
+    C --&gt; D["2 · Recerrar&lt;br/&gt;faltante a other-genera"]
+    D --&gt; E["3 · Sustituir ceros&lt;br/&gt;pseudoconteo c"]
+    E --&gt; F["4 · CLR&lt;br/&gt;log-razón centrada"]
+    F --&gt; G["ACP, distancias&lt;br/&gt;y clasificadores"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="parte-1-la-transformación-paso-a-paso" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="parte-1-la-transformación-paso-a-paso"><span class="header-section-number">4.2</span> Parte 1 · La transformación paso a paso</h2>
+<section id="el-primer-problema-cada-muestra-se-secuenció-distinto" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="el-primer-problema-cada-muestra-se-secuenció-distinto"><span class="header-section-number">4.2.1</span> El primer problema: cada muestra se secuenció distinto</h3>
+<p>El notebook genera una tabla sintética con la forma de un estudio real: <strong>900 muestras</strong>, <strong>500 taxones</strong> y tres clases de 300 muestras. Sumando las lecturas de cada muestra obtenemos su <strong>profundidad de secuenciación</strong>:</p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_transformacion.ipynb" data-notebook-title="La transformacion composicional, paso a paso" data-notebook-cellid="cell-fig-l3-profundidad">
+<div id="cell-fig-l3-profundidad" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:25.476083Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:25.476083Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:26.184055Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:26.184055Z&quot;}}" data-execution_count="10">
+<details class="code-fold">
+<summary>Ver el código de la gráfica</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>figura <span class="op">=</span> figuras.profundidad_por_muestra(lecturas_por_muestra)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-l3-profundidad" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-l3-profundidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="composicional_files/figure-html/notebooks-composicional_transformacion-fig-l3-profundidad-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l3-profundidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.1: Lecturas por muestra en los datos simulados: la profundidad varía cien veces entre muestras.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_transformacion.ipynb" data-notebook-title="La transformacion composicional, paso a paso" data-notebook-cellid="cell-l3-rango-profundidad">
+<div id="cell-l3-rango-profundidad" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:26.189277Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:26.189277Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:26.202731Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:26.202731Z&quot;}}" data-execution_count="11">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>lecturas_por_muestra.<span class="bu">max</span>() <span class="op">/</span> lecturas_por_muestra.<span class="bu">min</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="l3-rango-profundidad" class="cell-output cell-output-display" data-execution_count="11">
+<pre><code>99.75240701530103</code></pre>
+</div>
+</div>
+</div>
+<p>La muestra con más lecturas tiene <strong>cien veces</strong> más que la que menos, y eso no lo decide la biología: lo decide cuánta capacidad del secuenciador le tocó a cada muestra. Si un taxón tiene 5,000 lecturas en una muestra y 500 en otra, <strong>no</strong> podemos decir que sea diez veces más abundante.</p>
+</section>
+<section id="la-solución-cerrar-la-tabla" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="la-solución-cerrar-la-tabla"><span class="header-section-number">4.2.2</span> La solución: cerrar la tabla</h3>
+<p>Dividimos cada fila entre su total. A esta operación se le llama <strong>cierre</strong>:</p>
+<p><span class="math display">\[x_{ij} = \frac{c_{ij}}{\sum_{l} c_{il}}\]</span></p>
+<p>donde <span class="math inline">\(c_{ij}\)</span> son las lecturas del taxón <span class="math inline">\(j\)</span> en la muestra <span class="math inline">\(i\)</span>. El resultado ya no son lecturas, sino <strong>fracciones de la muestra</strong>:</p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_transformacion.ipynb" data-notebook-title="La transformacion composicional, paso a paso" data-notebook-cellid="cell-fig-l3-dos-muestras">
+<div id="cell-fig-l3-dos-muestras" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:26.239793Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:26.239793Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:26.602863Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:26.601508Z&quot;}}" data-execution_count="14">
+<details class="code-fold">
+<summary>Ver el código de la gráfica</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>figura <span class="op">=</span> figuras.dos_muestras_lado_a_lado(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    conteos, relativa, muestra_a<span class="op">=</span><span class="st">"S0000"</span>, muestra_b<span class="op">=</span><span class="st">"S0001"</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-l3-dos-muestras" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-l3-dos-muestras-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="composicional_files/figure-html/notebooks-composicional_transformacion-fig-l3-dos-muestras-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l3-dos-muestras-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.2: Dos muestras antes (conteos) y después (fracciones) de cerrar la tabla.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Lo que ganamos y lo que perdemos
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ganamos poder comparar muestras. Pero las columnas quedan <strong>atadas entre sí</strong>: como cada fila suma 1, si un taxón sube, los demás tienen que bajar aunque no les haya pasado nada. Esto es lo que hace a los datos <strong>composicionales</strong>, y es la razón de todo lo que sigue.</p>
+</div>
+</div>
+</section>
+<section id="el-segundo-problema-los-ceros" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="el-segundo-problema-los-ceros"><span class="header-section-number">4.2.3</span> El segundo problema: los ceros</h3>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_transformacion.ipynb" data-notebook-title="La transformacion composicional, paso a paso" data-notebook-cellid="cell-l3-fraccion-ceros">
+<div id="cell-l3-fraccion-ceros" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:26.609065Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:26.609065Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:26.618962Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:26.618359Z&quot;}}" data-execution_count="15">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>(conteos <span class="op">==</span> <span class="dv">0</span>).to_numpy().mean()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="l3-fraccion-ceros" class="cell-output cell-output-display" data-execution_count="15">
+<pre><code>0.35771555555555556</code></pre>
+</div>
+</div>
+</div>
+<p>Más de un tercio de la tabla son ceros, y la mayoría no son ausencias reales: son taxones raros a los que no les tocó ninguna lectura. El paso final toma <strong>logaritmos</strong>, y el logaritmo de cero no existe, así que habrá que sustituirlos. Cuantos menos ceros lleguemos a tener, menos tendremos que inventar.</p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_transformacion.ipynb" data-notebook-title="La transformacion composicional, paso a paso" data-notebook-cellid="cell-fig-l3-ceros-prevalencia">
+<div id="cell-fig-l3-ceros-prevalencia" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:26.623872Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:26.623872Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:27.069539Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:27.068500Z&quot;}}" data-execution_count="16">
+<details class="code-fold">
+<summary>Ver el código de la gráfica</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>figura <span class="op">=</span> figuras.ceros_y_prevalencia(conteos, UMBRAL_DE_PREVALENCIA)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-l3-ceros-prevalencia" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-l3-ceros-prevalencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="composicional_files/figure-html/notebooks-composicional_transformacion-fig-l3-ceros-prevalencia-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l3-ceros-prevalencia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.3: De dónde vienen los ceros: muchos taxones aparecen en muy pocas muestras.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="paso-1-amalgamar-los-taxones-raros" class="level3" data-number="4.2.4">
+<h3 data-number="4.2.4" class="anchored" data-anchor-id="paso-1-amalgamar-los-taxones-raros"><span class="header-section-number">4.2.4</span> Paso 1 · Amalgamar los taxones raros</h3>
+<p><strong>Amalgamar</strong> es sumar varias partes en una sola. Los taxones presentes en menos del 70 % de las muestras (el conjunto <span class="math inline">\(\mathcal{F}\)</span>) se juntan en una columna llamada <code>other-genera</code>:</p>
+<p><span class="math display">\[x_{i,\text{otros}} = \sum_{j \in \mathcal{F}} x_{ij}\]</span></p>
+<p>Perdemos el detalle de esos taxones, pero nos quitamos la mayor parte de los ceros:</p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_transformacion.ipynb" data-notebook-title="La transformacion composicional, paso a paso" data-notebook-cellid="cell-l3-amalgamar">
+<div id="cell-l3-amalgamar" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:27.089085Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:27.089085Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:27.120474Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:27.119287Z&quot;}}" data-execution_count="18">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>amalgamada <span class="op">=</span> comp.amalgamate_rare_genera(relativa, min_prevalence<span class="op">=</span>UMBRAL_DE_PREVALENCIA)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>amalgamada.shape</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="l3-amalgamar" class="cell-output cell-output-display" data-execution_count="18">
+<pre><code>(900, 259)</code></pre>
+</div>
+</div>
+</div>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_transformacion.ipynb" data-notebook-title="La transformacion composicional, paso a paso" data-notebook-cellid="cell-fig-l3-amalgamar">
+<div id="cell-fig-l3-amalgamar" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:27.120474Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:27.120474Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:27.420938Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:27.420268Z&quot;}}" data-execution_count="19">
+<details class="code-fold">
+<summary>Ver el código de la gráfica</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>figura <span class="op">=</span> figuras.antes_y_despues_de_amalgamar(relativa, amalgamada)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-l3-amalgamar" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-l3-amalgamar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="composicional_files/figure-html/notebooks-composicional_transformacion-fig-l3-amalgamar-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l3-amalgamar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.4: Fracción de ceros antes y después de amalgamar los taxones raros en <code>other-genera</code>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>Pasamos de 500 columnas a 259 y de un 36 % de ceros a un 11 %.</p>
+</section>
+<section id="paso-2-recerrar" class="level3" data-number="4.2.5">
+<h3 data-number="4.2.5" class="anchored" data-anchor-id="paso-2-recerrar"><span class="header-section-number">4.2.5</span> Paso 2 · Recerrar</h3>
+<p>Al sumar y quitar columnas, las filas pueden dejar de sumar exactamente 1. Lo que falte se devuelve a <code>other-genera</code>:</p>
+<p><span class="math display">\[x_{i,\text{otros}} \;\leftarrow\; x_{i,\text{otros}} + \Big(1 - \sum_j x_{ij}\Big)\]</span></p>
+<p>Todo lo que falta va a <strong>una sola columna</strong> y no se reparte entre todas: es masa que no sabemos de quién es, y es más honesto acumularla con el resto de lo desconocido.</p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_transformacion.ipynb" data-notebook-title="La transformacion composicional, paso a paso" data-notebook-cellid="cell-l3-recerrar">
+<div id="cell-l3-recerrar" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:27.439643Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:27.439643Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:27.468044Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:27.467029Z&quot;}}" data-execution_count="21">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>recerrada <span class="op">=</span> comp.reclose_modified(amalgamada, total<span class="op">=</span><span class="fl">1.0</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>recerrada.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>).head()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="l3-recerrar" class="cell-output cell-output-display" data-execution_count="21">
+<pre><code>sample
+S0000    1.0
+S0001    1.0
+S0002    1.0
+S0003    1.0
+S0004    1.0
+dtype: float64</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="paso-3-sustituir-los-ceros" class="level3" data-number="4.2.6">
+<h3 data-number="4.2.6" class="anchored" data-anchor-id="paso-3-sustituir-los-ceros"><span class="header-section-number">4.2.6</span> Paso 3 · Sustituir los ceros</h3>
+<p>Hay que quitar los ceros <strong>sin cambiar el total de la fila</strong>. Primero elegimos el valor de relleno: el <strong>menor valor positivo de toda la tabla</strong>, que es lo más pequeño que el experimento fue capaz de medir.</p>
+<p><span class="math display">\[c = \min\{\, x_{ij} : x_{ij} &gt; 0 \,\}\]</span></p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_transformacion.ipynb" data-notebook-title="La transformacion composicional, paso a paso" data-notebook-cellid="cell-l3-pseudoconteo">
+<div id="cell-l3-pseudoconteo" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:27.471386Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:27.471386Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:27.488106Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:27.486990Z&quot;}}" data-execution_count="22">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>valores <span class="op">=</span> recerrada.to_numpy()</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> valores[valores <span class="op">&gt;</span> <span class="dv">0</span>].<span class="bu">min</span>()</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>c</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="l3-pseudoconteo" class="cell-output cell-output-display" data-execution_count="22">
+<pre><code>1.0012405370253745e-07</code></pre>
+</div>
+</div>
+</div>
+<p>Si solo rellenáramos, la fila sumaría más de 1. Así que a cada valor que <strong>ya era positivo</strong> le restamos un poco. Para la muestra <span class="math inline">\(i\)</span>, con <span class="math inline">\(n_i\)</span> ceros y <span class="math inline">\(p_i\)</span> valores positivos:</p>
+<p><span class="math display">\[\delta_i = \frac{n_i \cdot c}{p_i} \qquad\text{y la cuenta cuadra:}\qquad n_i \cdot c - p_i \cdot \delta_i = 0\]</span></p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_transformacion.ipynb" data-notebook-title="La transformacion composicional, paso a paso" data-notebook-cellid="cell-l3-delta">
+<div id="cell-l3-delta" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:27.489131Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:27.489131Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:27.503052Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:27.503052Z&quot;}}" data-execution_count="23">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>ceros_por_muestra <span class="op">=</span> (recerrada <span class="op">==</span> <span class="dv">0</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>positivos_por_muestra <span class="op">=</span> (recerrada <span class="op">&gt;</span> <span class="dv">0</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>delta <span class="op">=</span> ceros_por_muestra <span class="op">*</span> c <span class="op">/</span> positivos_por_muestra</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>delta.describe()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="l3-delta" class="cell-output cell-output-display" data-execution_count="23">
+<pre><code>count    9.000000e+02
+mean     1.503273e-08
+std      1.965060e-08
+min      0.000000e+00
+25%      2.781224e-09
+50%      8.834475e-09
+75%      1.993210e-08
+max      1.912482e-07
+dtype: float64</code></pre>
+</div>
+</div>
+</div>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_transformacion.ipynb" data-notebook-title="La transformacion composicional, paso a paso" data-notebook-cellid="cell-fig-l3-ceros">
+<div id="cell-fig-l3-ceros" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:27.558145Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:27.558145Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:27.969908Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:27.969549Z&quot;}}" data-execution_count="27">
+<details class="code-fold">
+<summary>Ver el código de la gráfica</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>figura <span class="op">=</span> figuras.efecto_del_tratamiento_de_ceros(recerrada, sin_ceros, c)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-l3-ceros" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-l3-ceros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="composicional_files/figure-html/notebooks-composicional_transformacion-fig-l3-ceros-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l3-ceros-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.5: Distribución de los valores antes y después de sustituir los ceros; la barra roja marca el pseudoconteo <span class="math inline">\(c\)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>¿Por qué amalgamar antes?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Si una muestra tuviera muchísimos ceros, <span class="math inline">\(n_i / p_i\)</span> sería grande, <span class="math inline">\(\delta_i\)</span> también, y podría dejar en negativo a los valores positivos más pequeños. Quitando ceros primero con la amalgamación, el descuento queda minúsculo.</p>
+</div>
+</div>
+</section>
+<section id="paso-4-la-transformación-clr" class="level3" data-number="4.2.7">
+<h3 data-number="4.2.7" class="anchored" data-anchor-id="paso-4-la-transformación-clr"><span class="header-section-number">4.2.7</span> Paso 4 · La transformación CLR</h3>
+<p>CLR quiere decir <em>centered log-ratio</em>, log-razón centrada. Para cada muestra se calcula su <strong>media geométrica</strong>, una especie de «media multiplicativa»:</p>
+<p><span class="math display">\[g(x_i) = \Big(\prod_{j} x_{ij}\Big)^{1/D}\]</span></p>
+<p>y después se divide cada valor entre ella y se toma el logaritmo:</p>
+<p><span class="math display">\[\mathrm{clr}(x_i)_j = \log \frac{x_{ij}}{g(x_i)}\]</span></p>
+<p>En la práctica: el logaritmo de toda la fila menos su media. Los valores pasan a ser positivos o negativos según el taxón esté por encima o por debajo de la media de su muestra, y <strong>cada fila suma cero</strong>.</p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_transformacion.ipynb" data-notebook-title="La transformacion composicional, paso a paso" data-notebook-cellid="cell-l3-clr">
+<div id="cell-l3-clr" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:27.969908Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:27.969908Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:28.002882Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:28.002107Z&quot;}}" data-execution_count="28">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>clr <span class="op">=</span> comp.clr_transform(sin_ceros)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>clr.iloc[:<span class="dv">3</span>, :<span class="dv">5</span>].<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="l3-clr" class="cell-output cell-output-display" data-execution_count="28">
+<div>
 
 
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Taxon-000</th>
+<th data-quarto-table-cell-role="th">Taxon-001</th>
+<th data-quarto-table-cell-role="th">Taxon-002</th>
+<th data-quarto-table-cell-role="th">Taxon-003</th>
+<th data-quarto-table-cell-role="th">Taxon-004</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">sample</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">S0000</th>
+<td>1.295</td>
+<td>6.115</td>
+<td>6.015</td>
+<td>7.543</td>
+<td>2.869</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">S0001</th>
+<td>9.787</td>
+<td>8.380</td>
+<td>5.914</td>
+<td>7.579</td>
+<td>4.945</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">S0002</th>
+<td>2.710</td>
+<td>8.656</td>
+<td>8.925</td>
+<td>4.310</td>
+<td>10.034</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</div>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_transformacion.ipynb" data-notebook-title="La transformacion composicional, paso a paso" data-notebook-cellid="cell-fig-l3-clr">
+<div id="cell-fig-l3-clr" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:28.021909Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:28.021909Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:28.485920Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:28.485920Z&quot;}}" data-execution_count="30">
+<details class="code-fold">
+<summary>Ver el código de la gráfica</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>figura <span class="op">=</span> figuras.antes_y_despues_del_clr(sin_ceros, clr, muestra<span class="op">=</span><span class="st">"S0000"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-l3-clr" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-l3-clr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="composicional_files/figure-html/notebooks-composicional_transformacion-fig-l3-clr-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l3-clr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.6: Una muestra antes y después de la transformación CLR.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="por-qué-el-clr-arregla-el-problema" class="level3" data-number="4.2.8">
+<h3 data-number="4.2.8" class="anchored" data-anchor-id="por-qué-el-clr-arregla-el-problema"><span class="header-section-number">4.2.8</span> Por qué el CLR arregla el problema</h3>
+<p>La propiedad importante: <strong>el CLR no cambia si multiplicas toda la fila por cualquier número</strong>.</p>
+<p><span class="math display">\[\mathrm{clr}(\lambda \cdot x_i) = \mathrm{clr}(x_i) \qquad \text{para cualquier } \lambda &gt; 0\]</span></p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>🔮 Predice antes de ejecutar
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Multiplicamos cada muestra por un número distinto, elegido al azar entre 0.01 y 100: las filas dejan de sumar 1 y pasan a sumar cualquier cosa. Si calculamos el CLR de esa tabla reescalada, ¿qué tan distinto saldrá del CLR original?</p>
+</div>
+</div>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_transformacion.ipynb" data-notebook-title="La transformacion composicional, paso a paso" data-notebook-cellid="cell-l3-reescalar">
+<div id="cell-l3-reescalar" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:28.488949Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:28.488949Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:28.502815Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:28.501663Z&quot;}}" data-execution_count="31">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>generador <span class="op">=</span> np.random.default_rng(SEMILLA)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>factores <span class="op">=</span> pd.Series(generador.uniform(<span class="fl">0.01</span>, <span class="dv">100</span>, <span class="bu">len</span>(sin_ceros)), index<span class="op">=</span>sin_ceros.index)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>reescalada <span class="op">=</span> sin_ceros.mul(factores, axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>factores.head().<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="l3-reescalar" class="cell-output cell-output-display" data-execution_count="31">
+<pre><code>sample
+S0000    77.40
+S0001    43.89
+S0002    85.86
+S0003    69.74
+S0004     9.43
+dtype: float64</code></pre>
+</div>
+</div>
+</div>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_transformacion.ipynb" data-notebook-title="La transformacion composicional, paso a paso" data-notebook-cellid="cell-l3-invariancia">
+<div id="cell-l3-invariancia" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:28.507985Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:28.507985Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:28.536663Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:28.535691Z&quot;}}" data-execution_count="32">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>clr_reescalada <span class="op">=</span> comp.clr_transform(reescalada)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>diferencia_maxima <span class="op">=</span> (clr <span class="op">-</span> clr_reescalada).<span class="bu">abs</span>().to_numpy().<span class="bu">max</span>()</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>diferencia_maxima</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="l3-invariancia" class="cell-output cell-output-display" data-execution_count="32">
+<pre><code>6.927791673660977e-14</code></pre>
+</div>
+</div>
+</div>
+<p>La diferencia máxima es del orden de <span class="math inline">\(10^{-14}\)</span>, el error de redondeo de la computadora: <strong>son la misma matriz</strong>. Da igual si partimos de lecturas, de fracciones o de porcentajes, y da igual si una muestra se secuenció diez veces más a fondo que otra.</p>
+</section>
+<section id="resumen-de-la-cadena" class="level3" data-number="4.2.9">
+<h3 data-number="4.2.9" class="anchored" data-anchor-id="resumen-de-la-cadena"><span class="header-section-number">4.2.9</span> Resumen de la cadena</h3>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_transformacion.ipynb" data-notebook-title="La transformacion composicional, paso a paso" data-notebook-cellid="cell-tbl-l3-resumen">
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:28.559000Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:28.557967Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:28.669894Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:28.669491Z&quot;}}" data-execution_count="34">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>columnas <span class="op">=</span> {}</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>ceros <span class="op">=</span> {}</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>minimos <span class="op">=</span> {}</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nombre, tabla <span class="kw">in</span> etapas.items():</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    columnas[nombre] <span class="op">=</span> tabla.shape[<span class="dv">1</span>]</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    ceros[nombre] <span class="op">=</span> <span class="bu">round</span>((tabla <span class="op">==</span> <span class="dv">0</span>).to_numpy().mean(), <span class="dv">3</span>)</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    minimos[nombre] <span class="op">=</span> <span class="st">"</span><span class="sc">%.2e</span><span class="st">"</span> <span class="op">%</span> tabla.to_numpy().<span class="bu">min</span>()</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>resumen <span class="op">=</span> pd.DataFrame({<span class="st">"columnas"</span>: columnas, <span class="st">"ceros"</span>: ceros, <span class="st">"valor minimo"</span>: minimos})</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>resumen</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-l3-resumen" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:28.559000Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:28.557967Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:28.669894Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:28.669491Z&quot;}}" data-execution_count="34">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-l3-resumen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4.1: Qué le pasa a la tabla en cada etapa de la cadena composicional.
+</figcaption>
+<div aria-describedby="tbl-l3-resumen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="34">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">columnas</th>
+<th data-quarto-table-cell-role="th">ceros</th>
+<th data-quarto-table-cell-role="th">valor minimo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">conteos</th>
+<td>500</td>
+<td>0.358</td>
+<td>0.00e+00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">cerrada</th>
+<td>500</td>
+<td>0.358</td>
+<td>0.00e+00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">amalgamada</th>
+<td>259</td>
+<td>0.113</td>
+<td>0.00e+00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">recerrada</th>
+<td>259</td>
+<td>0.113</td>
+<td>0.00e+00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">sin ceros</th>
+<td>259</td>
+<td>0.000</td>
+<td>9.93e-08</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">CLR</th>
+<td>259</td>
+<td>0.000</td>
+<td>-7.57e+00</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Paso</th>
+<th>Qué hace</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Cerrar</strong></td>
+<td>divide cada fila entre su total</td>
+<td>comparar muestras secuenciadas a distinta profundidad</td>
+</tr>
+<tr class="even">
+<td><strong>1 · Amalgamar</strong></td>
+<td>junta los taxones raros en una columna</td>
+<td>reducir los ceros que habrá que inventar</td>
+</tr>
+<tr class="odd">
+<td><strong>2 · Recerrar</strong></td>
+<td>devuelve el faltante a <code>other-genera</code></td>
+<td>que cada fila vuelva a sumar 1</td>
+</tr>
+<tr class="even">
+<td><strong>3 · Sustituir ceros</strong></td>
+<td>rellena con <span class="math inline">\(c\)</span> y descuenta <span class="math inline">\(\delta_i\)</span></td>
+<td>poder tomar logaritmos sin cambiar el total</td>
+</tr>
+<tr class="odd">
+<td><strong>4 · CLR</strong></td>
+<td>logaritmo menos la media de la fila</td>
+<td>quitar el efecto de la profundidad y usar métodos habituales</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="parte-2-cambia-algo-acp-y-clasificación" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="parte-2-cambia-algo-acp-y-clasificación"><span class="header-section-number">4.3</span> Parte 2 · ¿Cambia algo? ACP y clasificación</h2>
+<p>El notebook de la parte 2 vuelve a generar los mismos datos y aplica la cadena de una vez (<code>compositional_chain</code>). Comparamos <strong>dos versiones de la misma tabla</strong>: sin corregir (abundancia relativa amalgamada) y con CLR. Tienen las mismas filas y las mismas columnas: lo único que cambia es la transformación.</p>
+<section id="primera-mirada-el-acp" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="primera-mirada-el-acp"><span class="header-section-number">4.3.1</span> Primera mirada: el ACP</h3>
+<p>El análisis de componentes principales resume cientos de columnas en dos. Lo importante: <strong>el ACP no ve las etiquetas</strong>. Si aun así los grupos aparecen separados, la diferencia está de verdad en los datos.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>🔮 Predice antes de ver la gráfica
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Las tres clases simuladas son realmente distintas: cada una tiene sus propios taxones firma. ¿Se verán separadas en el ACP de la tabla <strong>sin</strong> corregir? ¿Y en la corregida?</p>
+</div>
+</div>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_clasificacion.ipynb" data-notebook-title="Clasificar muestras: ¿cambia algo la correccion composicional?" data-notebook-cellid="cell-fig-l3-acp-simulado">
+<div id="cell-fig-l3-acp-simulado" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:43.371191Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:43.371191Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:43.788090Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:43.786197Z&quot;}}" data-execution_count="13">
+<details class="code-fold">
+<summary>Ver el código de la gráfica</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>figura <span class="op">=</span> figuras.comparar_acp(</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    puntos_sin_clr, puntos_con_clr, etiquetas, varianza_sin_clr, varianza_con_clr</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-l3-acp-simulado" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-l3-acp-simulado-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="composicional_files/figure-html/notebooks-composicional_clasificacion-fig-l3-acp-simulado-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l3-acp-simulado-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.7: ACP de los mismos datos simulados sin CLR (izquierda) y con CLR (derecha), coloreado por clase.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>A la izquierda los tres grupos están completamente mezclados; a la derecha se separan. Son <strong>los mismos datos</strong>.</p>
+</section>
+<section id="clasificar-con-k-vecinos-más-cercanos" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="clasificar-con-k-vecinos-más-cercanos"><span class="header-section-number">4.3.2</span> Clasificar con k vecinos más cercanos</h3>
+<p>Para adivinar el grupo de una muestra, el modelo busca las 15 muestras que más se le parecen y se queda con el grupo más común entre ellas. Lo elegimos a propósito porque trabaja con <strong>distancias</strong>, que es justo lo que la corrección arregla. Medimos con validación cruzada de 5 pliegues y <strong>exactitud balanceada</strong>: con tres grupos, acertar al azar da 0.33.</p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_clasificacion.ipynb" data-notebook-title="Clasificar muestras: ¿cambia algo la correccion composicional?" data-notebook-cellid="cell-l3-knn-sin-clr">
+<div id="cell-l3-knn-sin-clr" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:43.840212Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:43.840212Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:44.119993Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:44.118774Z&quot;}}" data-execution_count="17">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>vecinos <span class="op">=</span> KNeighborsClassifier(n_neighbors<span class="op">=</span><span class="dv">15</span>)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>predicciones_sin_clr <span class="op">=</span> predecir(sin_clr, vecinos)</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>aciertos(predicciones_sin_clr)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="l3-knn-sin-clr" class="cell-output cell-output-display" data-execution_count="17">
+<pre><code>0.36222222222222217</code></pre>
+</div>
+</div>
+</div>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_clasificacion.ipynb" data-notebook-title="Clasificar muestras: ¿cambia algo la correccion composicional?" data-notebook-cellid="cell-l3-knn-con-clr">
+<div id="cell-l3-knn-con-clr" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:44.119993Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:44.119993Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:44.286755Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:44.286078Z&quot;}}" data-execution_count="18">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>predicciones_con_clr <span class="op">=</span> predecir(con_clr, vecinos)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>aciertos(predicciones_con_clr)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="l3-knn-con-clr" class="cell-output cell-output-display" data-execution_count="18">
+<pre><code>0.8333333333333334</code></pre>
+</div>
+</div>
+</div>
+<p>De 0.36, apenas por encima del azar, a 0.83: <strong>los mismos datos, el mismo modelo, la misma validación</strong>.</p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_clasificacion.ipynb" data-notebook-title="Clasificar muestras: ¿cambia algo la correccion composicional?" data-notebook-cellid="cell-fig-l3-confusion">
+<div id="cell-fig-l3-confusion" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:38:44.289905Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:38:44.289905Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:38:44.501957Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:38:44.501957Z&quot;}}" data-execution_count="19">
+<details class="code-fold">
+<summary>Ver el código de la gráfica</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>figura <span class="op">=</span> figuras.comparar_matrices_de_confusion(</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    etiquetas, predicciones_sin_clr, predicciones_con_clr, clases</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-l3-confusion" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-l3-confusion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="composicional_files/figure-html/notebooks-composicional_clasificacion-fig-l3-confusion-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l3-confusion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.8: Matrices de confusión de 15 vecinos más cercanos sin CLR y con CLR.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="pasa-lo-mismo-con-otros-modelos" class="level3" data-number="4.3.3">
+<h3 data-number="4.3.3" class="anchored" data-anchor-id="pasa-lo-mismo-con-otros-modelos"><span class="header-section-number">4.3.3</span> ¿Pasa lo mismo con otros modelos?</h3>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>🔮 Predice antes de ejecutar
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Probamos también una <strong>regresión logística</strong>, que traza fronteras rectas entre los grupos, y un <strong>bosque aleatorio</strong>, que hace muchas preguntas del tipo «¿este taxón está por encima de tal valor?» y vota. ¿Cuál crees que gane más con el CLR y cuál menos?</p>
+</div>
+</div>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_clasificacion.ipynb" data-notebook-title="Clasificar muestras: ¿cambia algo la correccion composicional?" data-notebook-cellid="cell-tbl-l3-modelos">
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:05.559945Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:05.559945Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:05.588210Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:05.586853Z&quot;}}" data-execution_count="22">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>resultados.pivot(index<span class="op">=</span><span class="st">"modelo"</span>, columns<span class="op">=</span><span class="st">"representacion"</span>, values<span class="op">=</span><span class="st">"aciertos"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-l3-modelos" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:05.559945Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:05.559945Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:05.588210Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:05.586853Z&quot;}}" data-execution_count="22">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-l3-modelos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4.2: Exactitud balanceada por validación cruzada de tres modelos, sin y con CLR (azar = 0.33).
+</figcaption>
+<div aria-describedby="tbl-l3-modelos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="22">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">representacion</th>
+<th data-quarto-table-cell-role="th">Con CLR</th>
+<th data-quarto-table-cell-role="th">Sin CLR</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">modelo</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">15 vecinos</th>
+<td>0.833</td>
+<td>0.362</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Bosque aleatorio</th>
+<td>0.959</td>
+<td>0.949</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Regresion logistica</th>
+<td>0.940</td>
+<td>0.618</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_clasificacion.ipynb" data-notebook-title="Clasificar muestras: ¿cambia algo la correccion composicional?" data-notebook-cellid="cell-fig-l3-aciertos">
+<div id="cell-fig-l3-aciertos" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:05.589224Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:05.589224Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:05.738635Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:05.737264Z&quot;}}" data-execution_count="23">
+<details class="code-fold">
+<summary>Ver el código de la gráfica</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>figura <span class="op">=</span> figuras.comparar_aciertos(resultados, azar<span class="op">=</span><span class="dv">1</span> <span class="op">/</span> <span class="bu">len</span>(clases))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-l3-aciertos" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-l3-aciertos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="composicional_files/figure-html/notebooks-composicional_clasificacion-fig-l3-aciertos-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l3-aciertos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.9: Exactitud balanceada de los tres modelos sin y con CLR; la línea marca el azar.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>Tres resultados distintos, y los tres tienen explicación:</p>
+<ul>
+<li><strong>Los vecinos</strong> son los que más ganan: comparan muestras por distancia y no pueden compensar nada. Si el espacio está deformado, fallan.</li>
+<li><strong>La regresión logística</strong> se recupera bastante sin CLR: puede sumar y restar columnas entre sí y cancelar parte de la deformación.</li>
+<li><strong>El bosque aleatorio</strong> casi no nota la diferencia: mira cada columna por separado con umbrales, y eso le afecta poco.</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>La moraleja no es «el CLR siempre mejora»
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Depende del método. Si usas <strong>distancias, agrupamientos u ordenaciones</strong> como el ACP, la corrección es imprescindible.</p>
+</div>
+</div>
+</section>
+<section id="se-fijó-en-los-taxones-correctos" class="level3" data-number="4.3.4">
+<h3 data-number="4.3.4" class="anchored" data-anchor-id="se-fijó-en-los-taxones-correctos"><span class="header-section-number">4.3.4</span> ¿Se fijó en los taxones correctos?</h3>
+<p>La ventaja de los datos simulados es que sabemos qué taxones distinguen a los grupos: los <strong>taxones firma</strong>. De los 30, 21 sobreviven a la amalgamación. Entrenamos una regresión logística con todas las muestras y miramos qué peso le da a cada taxón:</p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_clasificacion.ipynb" data-notebook-title="Clasificar muestras: ¿cambia algo la correccion composicional?" data-notebook-cellid="cell-fig-l3-pesos-con-clr">
+<div id="cell-fig-l3-pesos-con-clr" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:05.790041Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:05.790041Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:05.988830Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:05.986930Z&quot;}}" data-execution_count="27">
+<details class="code-fold">
+<summary>Ver el código de la gráfica</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>pesos_con_clr <span class="op">=</span> pesos_del_modelo(con_clr)</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>figura <span class="op">=</span> figuras.taxones_mas_importantes(</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    pesos_con_clr, taxones_firma, titulo<span class="op">=</span><span class="st">"Con CLR: taxones con mas peso"</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-l3-pesos-con-clr" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-l3-pesos-con-clr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="composicional_files/figure-html/notebooks-composicional_clasificacion-fig-l3-pesos-con-clr-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l3-pesos-con-clr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.10: Con CLR: taxones con más peso en la regresión logística; los taxones firma están resaltados.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_clasificacion.ipynb" data-notebook-title="Clasificar muestras: ¿cambia algo la correccion composicional?" data-notebook-cellid="cell-fig-l3-pesos-sin-clr">
+<div id="cell-fig-l3-pesos-sin-clr" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:05.989871Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:05.989871Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:06.220929Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:06.219881Z&quot;}}" data-execution_count="28">
+<details class="code-fold">
+<summary>Ver el código de la gráfica</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>pesos_sin_clr <span class="op">=</span> pesos_del_modelo(sin_clr)</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>figura <span class="op">=</span> figuras.taxones_mas_importantes(</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>    pesos_sin_clr, taxones_firma, titulo<span class="op">=</span><span class="st">"Sin CLR: taxones con mas peso"</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-l3-pesos-sin-clr" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-l3-pesos-sin-clr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="composicional_files/figure-html/notebooks-composicional_clasificacion-fig-l3-pesos-sin-clr-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l3-pesos-sin-clr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.11: Sin CLR: taxones con más peso en la regresión logística; los taxones firma están resaltados.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_clasificacion.ipynb" data-notebook-title="Clasificar muestras: ¿cambia algo la correccion composicional?" data-notebook-cellid="cell-l3-firma">
+<div id="l3-firma" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:06.240135Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:06.240135Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:06.254294Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:06.254294Z&quot;}}" data-execution_count="30">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Con CLR:"</span>, cuantos_aciertos_en_los_primeros(pesos_con_clr), <span class="st">"de 15"</span>)</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Sin CLR:"</span>, cuantos_aciertos_en_los_primeros(pesos_sin_clr), <span class="st">"de 15"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Con CLR: 15 de 15
+Sin CLR: 15 de 15</code></pre>
+</div>
+</div>
+</div>
+<p>Los dos encuentran los taxones correctos, aunque sin CLR el modelo apenas acierte las clases. No es contradictorio: la regresión logística <strong>ve las etiquetas mientras aprende</strong> y, con 900 muestras, encuentra qué columnas se relacionan con el grupo aunque el espacio esté deformado. El ACP <strong>no las ve</strong>, y por eso ahí la diferencia era total.</p>
+<blockquote class="blockquote">
+<p><strong>La corrección composicional importa más cuanta menos ayuda tenga el método.</strong> Es imprescindible para explorar y medir distancias; útil, pero no decisiva, para un modelo supervisado con muchos datos.</p>
+</blockquote>
+</section>
+</section>
+<section id="parte-3-caso-real-rizosfera-contra-filosfera" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="parte-3-caso-real-rizosfera-contra-filosfera"><span class="header-section-number">4.4</span> Parte 3 · Caso real: rizosfera contra filosfera</h2>
+<p>Ahora, datos reales sin respuesta conocida: metagenomas de la base de datos MicroAgroBiome <span class="citation" data-cites="aguilar2026">(<a href="#ref-aguilar2026" role="doc-biblioref">Aguilar et&nbsp;al. 2026</a>)</span> (<a href="https://agrobiom.matmor.unam.mx" class="uri">https://agrobiom.matmor.unam.mx</a>). La pregunta: <strong>¿las bacterias que viven pegadas a la raíz (rizosfera) son distintas de las que viven sobre las hojas (filosfera)?</strong> La respondemos con <strong>15 muestras</strong> de cuatro agaves y cactus de Guanajuato y Jalisco. Ninguna está en el subconjunto del proyecto:</p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_caso_real.ipynb" data-notebook-title="Caso real 1: rizosfera contra filosfera en agaves y cactus" data-notebook-cellid="cell-l3-taller">
+<div id="l3-taller" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:19.942542Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:19.942542Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:19.972484Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:19.971314Z&quot;}}" data-execution_count="11">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>del_taller <span class="op">=</span> muestras_del_taller()</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>en_comun <span class="op">=</span> <span class="bu">set</span>(elegidas.index) <span class="op">&amp;</span> del_taller</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(en_comun) <span class="op">==</span> <span class="dv">0</span>, <span class="st">"hay muestras del taller en el caso real"</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"muestras del taller:"</span>, <span class="bu">len</span>(del_taller), <span class="st">"| en comun con este caso:"</span>, <span class="bu">len</span>(en_comun))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>muestras del taller: 41 | en comun con este caso: 0</code></pre>
+</div>
+</div>
+</div>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_caso_real.ipynb" data-notebook-title="Caso real 1: rizosfera contra filosfera en agaves y cactus" data-notebook-cellid="cell-tbl-l3-diseno">
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:19.972484Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:19.972484Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:20.005791Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:20.004621Z&quot;}}" data-execution_count="12">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>pd.crosstab(elegidas[<span class="st">"host_name"</span>], elegidas[<span class="st">"plant_part"</span>])</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-l3-diseno" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:19.972484Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:19.972484Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:20.005791Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:20.004621Z&quot;}}" data-execution_count="12">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-l3-diseno-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4.3: Muestras por hospedero y compartimento.
+</figcaption>
+<div aria-describedby="tbl-l3-diseno-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="12">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">plant_part</th>
+<th data-quarto-table-cell-role="th">Phyllosphere</th>
+<th data-quarto-table-cell-role="th">Rhizosphere</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">host_name</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Bilberry cactus</th>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Blue agave</th>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Pulque agave</th>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Wheel cactus</th>
+<td>2</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_caso_real.ipynb" data-notebook-title="Caso real 1: rizosfera contra filosfera en agaves y cactus" data-notebook-cellid="cell-tbl-l3-estudios">
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:20.008847Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:20.008847Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:20.040202Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:20.038048Z&quot;}}" data-execution_count="13">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>pd.crosstab(elegidas[<span class="st">"doi"</span>].fillna(<span class="st">"sin dato"</span>), elegidas[<span class="st">"plant_part"</span>])</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-l3-estudios" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:20.008847Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:20.008847Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:20.040202Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:20.038048Z&quot;}}" data-execution_count="13">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-l3-estudios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4.4: Muestras por estudio de origen y compartimento.
+</figcaption>
+<div aria-describedby="tbl-l3-estudios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="13">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">plant_part</th>
+<th data-quarto-table-cell-role="th">Phyllosphere</th>
+<th data-quarto-table-cell-role="th">Rhizosphere</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">doi</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10.1016/j.isci.2020.101624</th>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">10.3389/fmicb.2020.542742</th>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">sin dato</th>
+<td>2</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>Casi todas las plantas tienen muestras de raíz <strong>y</strong> de hoja, así que al comparar compartimentos no comparamos sin querer una planta contra otra. El reparto por estudio, en cambio, no es parejo: un estudio aporta sobre todo raíces y otro sobre todo hojas. Volveremos sobre eso.</p>
+<section id="tres-revisiones-antes-de-analizar" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="tres-revisiones-antes-de-analizar"><span class="header-section-number">4.4.1</span> Tres revisiones antes de analizar</h3>
+<p><strong>1. ¿Hay muestras repetidas?</strong> En las bases de datos públicas, a veces la misma secuenciación aparece con distinto identificador. Si no lo notamos, contamos la misma muestra dos veces y, en una validación cruzada, la copia puede quedar en entrenamiento y el original en prueba.</p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_caso_real.ipynb" data-notebook-title="Caso real 1: rizosfera contra filosfera en agaves y cactus" data-notebook-cellid="cell-l3-duplicados">
+<div id="l3-duplicados" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:20.058882Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:20.058882Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:20.439669Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:20.438086Z&quot;}}" data-execution_count="15">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>conteos_elegidos <span class="op">=</span> conteos.loc[elegidas.index]</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>repetidas <span class="op">=</span> perfiles_duplicados(conteos_elegidos)</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"muestras con un perfil identico al de otra:"</span>, <span class="bu">len</span>(repetidas))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>muestras con un perfil identico al de otra: 0</code></pre>
+</div>
+</div>
+</div>
+<p><strong>2. ¿Los grupos se secuenciaron de forma parecida?</strong></p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_caso_real.ipynb" data-notebook-title="Caso real 1: rizosfera contra filosfera en agaves y cactus" data-notebook-cellid="cell-fig-l3-calidad">
+<div id="cell-fig-l3-calidad" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:20.439669Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:20.439669Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:20.772071Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:20.771049Z&quot;}}" data-execution_count="16">
+<details class="code-fold">
+<summary>Ver el código de la gráfica</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>figura <span class="op">=</span> figura_calidad(calidad.loc[elegidas.index], etiquetas)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-l3-calidad" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-l3-calidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="composicional_files/figure-html/notebooks-composicional_caso_real-fig-l3-calidad-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l3-calidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.12: Calidad técnica por compartimento: lecturas por muestra, fracción sin clasificar y fracción asignada a género.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_caso_real.ipynb" data-notebook-title="Caso real 1: rizosfera contra filosfera en agaves y cactus" data-notebook-cellid="cell-tbl-l3-calidad">
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:20.772840Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:20.772840Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:20.788776Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:20.787963Z&quot;}}" data-execution_count="17">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>columnas_tecnicas <span class="op">=</span> [<span class="st">"library_size"</span>, <span class="st">"unclassified_fraction"</span>, <span class="st">"genus_mass"</span>]</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>calidad.loc[elegidas.index, columnas_tecnicas].groupby(etiquetas).median().<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-l3-calidad" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:20.772840Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:20.772840Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:20.788776Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:20.787963Z&quot;}}" data-execution_count="17">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-l3-calidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4.5: Mediana de los indicadores técnicos por compartimento.
+</figcaption>
+<div aria-describedby="tbl-l3-calidad-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="17">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">library_size</th>
+<th data-quarto-table-cell-role="th">unclassified_fraction</th>
+<th data-quarto-table-cell-role="th">genus_mass</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">plant_part</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Phyllosphere</th>
+<td>17278308.0</td>
+<td>0.86</td>
+<td>0.12</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Rhizosphere</th>
+<td>55035493.5</td>
+<td>0.40</td>
+<td>0.55</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>En la filosfera la mayoría de las lecturas <strong>no se clasifican</strong>. Tiene explicación biológica: sobre una hoja hay muy pocas bacterias, así que casi todo el ADN extraído es de la propia planta. Una hoja de agave azul (<code>SRR10127267</code>) se parece más a una raíz que a una hoja en estos números: ojo con ella en el ACP.</p>
+<p><strong>3. ¿Qué hay en la tabla?</strong></p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_caso_real.ipynb" data-notebook-title="Caso real 1: rizosfera contra filosfera en agaves y cactus" data-notebook-cellid="cell-l3-reinos">
+<div id="cell-l3-reinos" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:20.789998Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:20.789998Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:20.804784Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:20.804784Z&quot;}}" data-execution_count="18">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>linaje.loc[conteos.columns, <span class="st">"kingdom"</span>].value_counts()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="l3-reinos" class="cell-output cell-output-display" data-execution_count="18">
+<pre><code>Viruses      2464
+Bacteria     1992
+Archaea       148
+Eukaryota       7
+Name: kingdom, dtype: int64</code></pre>
+</div>
+</div>
+</div>
+<p>Más de la mitad de las columnas son <strong>virus</strong>. La pregunta es sobre bacterias, y la asignación de virus es menos fiable, así que nos quedamos con los 1,992 géneros bacterianos. Con metagenomas tan profundos hay menos del 1 % de ceros, frente al 36 % de los datos simulados, y la amalgamación casi no quita géneros.</p>
+</section>
+<section id="el-acp-con-datos-reales" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="el-acp-con-datos-reales"><span class="header-section-number">4.4.2</span> El ACP con datos reales</h3>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_caso_real.ipynb" data-notebook-title="Caso real 1: rizosfera contra filosfera en agaves y cactus" data-notebook-cellid="cell-fig-l3-acp-real">
+<div id="cell-fig-l3-acp-real" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:20.959750Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:20.958833Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:21.236051Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:21.236051Z&quot;}}" data-execution_count="24">
+<details class="code-fold">
+<summary>Ver el código de la gráfica</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>figura <span class="op">=</span> figura_acp(puntos_sin_clr, puntos_con_clr, etiquetas,</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>                    varianza_sin_clr, varianza_con_clr)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-l3-acp-real" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-l3-acp-real-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="composicional_files/figure-html/notebooks-composicional_caso_real-fig-l3-acp-real-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l3-acp-real-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.13: ACP de rizosfera y filosfera de agaves y cactus, sin CLR (izquierda) y con CLR (derecha).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Sin CLR</strong> las hojas y las raíces se mezclan. <strong>Con CLR</strong>, el eje horizontal ordena las muestras de raíz a hoja; el segundo eje lo ocupa casi entero la hoja rara de agave azul. Para no quedarnos en «a ojo», medimos qué fracción de la variación de cada eje explica el compartimento (<span class="math inline">\(\eta^2\)</span>):</p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_caso_real.ipynb" data-notebook-title="Caso real 1: rizosfera contra filosfera en agaves y cactus" data-notebook-cellid="cell-tbl-l3-eta2">
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:21.240334Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:21.240334Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:21.271445Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:21.270701Z&quot;}}" data-execution_count="25">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>separacion <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"sin CLR"</span>: batch.eta_squared_by_feature(puntos_sin_clr, etiquetas),</span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"con CLR"</span>: batch.eta_squared_by_feature(puntos_con_clr, etiquetas),</span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>separacion.<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-l3-eta2" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:21.240334Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:21.240334Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:21.271445Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:21.270701Z&quot;}}" data-execution_count="25">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-l3-eta2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4.6: Fracción de la variación de cada eje del ACP que explica el compartimento (η²).
+</figcaption>
+<div aria-describedby="tbl-l3-eta2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="25">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">sin CLR</th>
+<th data-quarto-table-cell-role="th">con CLR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">PC1</th>
+<td>0.20</td>
+<td>0.60</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">PC2</th>
+<td>0.18</td>
+<td>0.06</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="es-real-la-diferencia-permanova" class="level3" data-number="4.4.3">
+<h3 data-number="4.4.3" class="anchored" data-anchor-id="es-real-la-diferencia-permanova"><span class="header-section-number">4.4.3</span> ¿Es real la diferencia? PERMANOVA</h3>
+<p>El ACP sugiere, pero no prueba. La <strong>PERMANOVA</strong> mide qué parte de las distancias entre muestras explica el grupo (<span class="math inline">\(R^2\)</span>) y compara con 999 barajadas de las etiquetas (valor <span class="math inline">\(p\)</span>). Sobre la tabla CLR, la distancia euclidiana es la <strong>distancia de Aitchison</strong>, la adecuada para composiciones.</p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_caso_real.ipynb" data-notebook-title="Caso real 1: rizosfera contra filosfera en agaves y cactus" data-notebook-cellid="cell-l3-permanova">
+<div id="cell-l3-permanova" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:21.271445Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:21.271445Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:21.386042Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:21.386042Z&quot;}}" data-execution_count="26">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>resultado <span class="op">=</span> batch.distance_r2(con_clr, etiquetas, n_permutations<span class="op">=</span><span class="dv">999</span>, random_state<span class="op">=</span>SEMILLA)</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>resultado</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="l3-permanova" class="cell-output cell-output-display" data-execution_count="26">
+<pre><code>{'r2': 0.3057643204559082,
+ 'pseudo_f': 5.725629325961996,
+ 'p_value': 0.001,
+ 'n_groups': 2,
+ 'n_permutations': 999}</code></pre>
+</div>
+</div>
+</div>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_caso_real.ipynb" data-notebook-title="Caso real 1: rizosfera contra filosfera en agaves y cactus" data-notebook-cellid="cell-tbl-l3-factores">
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:21.390066Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:21.390066Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:21.754827Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:21.753933Z&quot;}}" data-execution_count="27">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>factores <span class="op">=</span> {</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"compartimento"</span>: etiquetas,</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"planta"</span>: elegidas[<span class="st">"host_name"</span>],</span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"estudio"</span>: elegidas[<span class="st">"doi"</span>].fillna(<span class="st">"sin dato"</span>),</span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a>filas <span class="op">=</span> []</span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nombre, grupos <span class="kw">in</span> factores.items():</span>
+<span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> batch.distance_r2(con_clr, grupos, n_permutations<span class="op">=</span><span class="dv">999</span>, random_state<span class="op">=</span>SEMILLA)</span>
+<span id="cb51-10"><a href="#cb51-10" aria-hidden="true" tabindex="-1"></a>    filas.append({<span class="st">"factor"</span>: nombre, <span class="st">"R2"</span>: <span class="bu">round</span>(r[<span class="st">"r2"</span>], <span class="dv">3</span>), <span class="st">"p"</span>: r[<span class="st">"p_value"</span>]})</span>
+<span id="cb51-11"><a href="#cb51-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-12"><a href="#cb51-12" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(filas)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-l3-factores" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:21.390066Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:21.390066Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:21.754827Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:21.753933Z&quot;}}" data-execution_count="27">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-l3-factores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4.7: PERMANOVA sobre la distancia de Aitchison para tres factores.
+</figcaption>
+<div aria-describedby="tbl-l3-factores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="27">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">factor</th>
+<th data-quarto-table-cell-role="th">R2</th>
+<th data-quarto-table-cell-role="th">p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>compartimento</td>
+<td>0.306</td>
+<td>0.001</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>planta</td>
+<td>0.325</td>
+<td>0.048</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>estudio</td>
+<td>0.239</td>
+<td>0.061</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>La planta tiene un <span class="math inline">\(R^2\)</span> parecido al del compartimento, pero un valor <span class="math inline">\(p\)</span> mucho peor: <strong>con más grupos, el <span class="math inline">\(R^2\)</span> sube solo por azar</strong>. Para comparar factores con distinto número de grupos hay que mirar el valor <span class="math inline">\(p\)</span>, no solo el <span class="math inline">\(R^2\)</span>. Y como el reparto por estudio no era parejo, repetimos la prueba <strong>dentro de un solo estudio</strong>, el que tiene hojas y raíces:</p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_caso_real.ipynb" data-notebook-title="Caso real 1: rizosfera contra filosfera en agaves y cactus" data-notebook-cellid="cell-l3-permanova-estudio">
+<div id="cell-l3-permanova-estudio" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:21.759166Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:21.759166Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:21.854088Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:21.854088Z&quot;}}" data-execution_count="28">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>del_mismo_estudio <span class="op">=</span> elegidas[<span class="st">"doi"</span>] <span class="op">==</span> <span class="st">"10.1016/j.isci.2020.101624"</span></span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>batch.distance_r2(con_clr[del_mismo_estudio], etiquetas[del_mismo_estudio],</span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>                  n_permutations<span class="op">=</span><span class="dv">999</span>, random_state<span class="op">=</span>SEMILLA)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="l3-permanova-estudio" class="cell-output cell-output-display" data-execution_count="28">
+<pre><code>{'r2': 0.3509796095041383,
+ 'pseudo_f': 2.703918202292415,
+ 'p_value': 0.054,
+ 'n_groups': 2,
+ 'n_permutations': 999}</code></pre>
+</div>
+</div>
+</div>
+<p>El compartimento explica lo mismo o un poco más (<span class="math inline">\(R^2 = 0.35\)</span>): la diferencia no la fabricó mezclar laboratorios. El <span class="math inline">\(p\)</span> no baja de 0.05 por aritmética: con 7 muestras solo hay 35 formas de repartirlas en 4 hojas y 3 raíces, así que el <span class="math inline">\(p\)</span> más pequeño posible es <span class="math inline">\(1/35 \approx 0.03\)</span>.</p>
+</section>
+<section id="depende-el-resultado-de-mis-decisiones" class="level3" data-number="4.4.4">
+<h3 data-number="4.4.4" class="anchored" data-anchor-id="depende-el-resultado-de-mis-decisiones"><span class="header-section-number">4.4.4</span> ¿Depende el resultado de mis decisiones?</h3>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_caso_real.ipynb" data-notebook-title="Caso real 1: rizosfera contra filosfera en agaves y cactus" data-notebook-cellid="cell-tbl-l3-umbral">
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:21.860718Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:21.860718Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:22.255104Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:22.254595Z&quot;}}" data-execution_count="29">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>filas <span class="op">=</span> []</span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> umbral <span class="kw">in</span> [<span class="fl">0.30</span>, <span class="fl">0.50</span>, <span class="fl">0.70</span>, <span class="fl">0.90</span>]:</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>    clr_umbral <span class="op">=</span> comp.compositional_chain(relativa, min_prevalence<span class="op">=</span>umbral)[<span class="st">"clr"</span>]</span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> batch.distance_r2(clr_umbral, etiquetas, n_permutations<span class="op">=</span><span class="dv">999</span>, random_state<span class="op">=</span>SEMILLA)</span>
+<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a>    filas.append({<span class="st">"umbral"</span>: umbral, <span class="st">"generos"</span>: clr_umbral.shape[<span class="dv">1</span>],</span>
+<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"R2"</span>: <span class="bu">round</span>(r[<span class="st">"r2"</span>], <span class="dv">3</span>), <span class="st">"p"</span>: r[<span class="st">"p_value"</span>]})</span>
+<span id="cb54-7"><a href="#cb54-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-8"><a href="#cb54-8" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(filas)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-l3-umbral" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:21.860718Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:21.860718Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:22.255104Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:22.254595Z&quot;}}" data-execution_count="29">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-l3-umbral-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4.8: Sensibilidad de la PERMANOVA al umbral de prevalencia usado al amalgamar.
+</figcaption>
+<div aria-describedby="tbl-l3-umbral-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="29">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">umbral</th>
+<th data-quarto-table-cell-role="th">generos</th>
+<th data-quarto-table-cell-role="th">R2</th>
+<th data-quarto-table-cell-role="th">p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>0.3</td>
+<td>1982</td>
+<td>0.151</td>
+<td>0.001</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>0.5</td>
+<td>1978</td>
+<td>0.171</td>
+<td>0.001</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>0.7</td>
+<td>1975</td>
+<td>0.306</td>
+<td>0.001</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>0.9</td>
+<td>1969</td>
+<td>0.306</td>
+<td>0.001</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_caso_real.ipynb" data-notebook-title="Caso real 1: rizosfera contra filosfera en agaves y cactus" data-notebook-cellid="cell-l3-sin-rara">
+<div id="cell-l3-sin-rara" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:22.260317Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:22.260317Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:22.354717Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:22.354717Z&quot;}}" data-execution_count="30">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>sin_la_rara <span class="op">=</span> elegidas.index <span class="op">!=</span> <span class="st">"SRR10127267"</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>batch.distance_r2(con_clr[sin_la_rara], etiquetas[sin_la_rara],</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>                  n_permutations<span class="op">=</span><span class="dv">999</span>, random_state<span class="op">=</span>SEMILLA)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="l3-sin-rara" class="cell-output cell-output-display" data-execution_count="30">
+<pre><code>{'r2': 0.41080020854345844,
+ 'pseudo_f': 8.36660598663009,
+ 'p_value': 0.001,
+ 'n_groups': 2,
+ 'n_permutations': 999}</code></pre>
+</div>
+</div>
+</div>
+<p>El <strong>tamaño</strong> del efecto cambia con el umbral (<span class="math inline">\(R^2\)</span> entre 0.15 y 0.31) y sin la hoja rara sube a 0.41, pero la <strong>conclusión</strong> no cambia. El umbral mueve el <span class="math inline">\(R^2\)</span> porque decide cuántos ceros quedan por sustituir, y un cero sustituido tiene un logaritmo muy negativo que pesa mucho en las distancias.</p>
+</section>
+<section id="qué-géneros-cambian" class="level3" data-number="4.4.5">
+<h3 data-number="4.4.5" class="anchored" data-anchor-id="qué-géneros-cambian"><span class="header-section-number">4.4.5</span> ¿Qué géneros cambian?</h3>
+<p>Para cada género comparamos su CLR medio en hoja y en raíz (una diferencia de 1 es casi el triple respecto al resto de la comunidad) y su <span class="math inline">\(\eta^2\)</span>, que dice qué tan consistente es esa diferencia.</p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_caso_real.ipynb" data-notebook-title="Caso real 1: rizosfera contra filosfera en agaves y cactus" data-notebook-cellid="cell-fig-l3-generos">
+<div id="cell-fig-l3-generos" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:22.390369Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:22.390369Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:22.615754Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:22.615754Z&quot;}}" data-execution_count="32">
+<details class="code-fold">
+<summary>Ver el código de la gráfica</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>figura <span class="op">=</span> figura_generos(tabla, grupo_positivo<span class="op">=</span><span class="st">"Phyllosphere"</span>, grupo_negativo<span class="op">=</span><span class="st">"Rhizosphere"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-l3-generos" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-l3-generos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="composicional_files/figure-html/notebooks-composicional_caso_real-fig-l3-generos-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-l3-generos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4.14: Géneros que más cambian entre filosfera y rizosfera, entre los que cambian de forma consistente (η² ≥ 0.5).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_caso_real.ipynb" data-notebook-title="Caso real 1: rizosfera contra filosfera en agaves y cactus" data-notebook-cellid="cell-tbl-l3-conocidos">
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:22.619007Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:22.619007Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:22.631820Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:22.631820Z&quot;}}" data-execution_count="33">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>CONOCIDOS <span class="op">=</span> [<span class="st">"Methylobacterium"</span>, <span class="st">"Methylorubrum"</span>, <span class="st">"Bradyrhizobium"</span>, <span class="st">"Rhizobium"</span>,</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Mesorhizobium"</span>, <span class="st">"Streptomyces"</span>]</span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>tabla.loc[CONOCIDOS].<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-l3-conocidos" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:22.619007Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:22.619007Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:22.631820Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:22.631820Z&quot;}}" data-execution_count="33">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-l3-conocidos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4.9: Géneros conocidos de hoja y de raíz: diferencia media de CLR (hoja menos raíz) y consistencia.
+</figcaption>
+<div aria-describedby="tbl-l3-conocidos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="33">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">diferencia</th>
+<th data-quarto-table-cell-role="th">eta2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Methylobacterium</th>
+<td>0.99</td>
+<td>0.40</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Methylorubrum</th>
+<td>1.10</td>
+<td>0.44</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Bradyrhizobium</th>
+<td>-1.49</td>
+<td>0.79</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Rhizobium</th>
+<td>-1.88</td>
+<td>0.66</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Mesorhizobium</th>
+<td>-1.12</td>
+<td>0.79</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Streptomyces</th>
+<td>-0.72</td>
+<td>0.49</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>Nadie le dijo al análisis qué géneros esperar y, aun así, los conocidos caen del lado correcto: <em>Methylobacterium</em> y <em>Methylorubrum</em>, que se alimentan del metanol que liberan las hojas, salen <strong>más en la hoja</strong>; los rizobios (<em>Bradyrhizobium</em>, <em>Rhizobium</em>, <em>Mesorhizobium</em>) y <em>Streptomyces</em> salen <strong>más en la raíz</strong>. Eso es lo que da confianza en un resultado con datos reales: <strong>que tenga sentido biológico</strong>, no solo un valor <span class="math inline">\(p\)</span> pequeño.</p>
+<div class="quarto-embed-nb-cell" data-notebook="/home/david/Code/Curso_Invierno_2026/notebooks/composicional_caso_real.ipynb" data-notebook-title="Caso real 1: rizosfera contra filosfera en agaves y cactus" data-notebook-cellid="cell-tbl-l3-sospechosos">
+<div class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:22.638435Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:22.631820Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:22.649131Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:22.648026Z&quot;}}" data-execution_count="34">
+<details open="" class="code-fold">
+<summary>Código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>SOSPECHOSOS <span class="op">=</span> [<span class="st">"Cutibacterium"</span>, <span class="st">"Staphylococcus"</span>]</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>tabla.loc[SOSPECHOSOS].<span class="bu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-l3-sospechosos" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-26T04:39:22.638435Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-26T04:39:22.631820Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-26T04:39:22.649131Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-26T04:39:22.648026Z&quot;}}" data-execution_count="34">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-l3-sospechosos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;4.10: Géneros típicos de la piel humana en la comparación hoja contra raíz.
+</figcaption>
+<div aria-describedby="tbl-l3-sospechosos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display" data-execution_count="34">
+<div>
+
+
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">diferencia</th>
+<th data-quarto-table-cell-role="th">eta2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Cutibacterium</th>
+<td>3.36</td>
+<td>0.58</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Staphylococcus</th>
+<td>2.78</td>
+<td>0.66</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Los sospechosos de siempre
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>Cutibacterium</em> y <em>Staphylococcus</em> son las bacterias más comunes de la <strong>piel humana</strong>, y aquí están entre los géneros que más suben en la hoja. La explicación más probable es técnica: en la hoja hay muy poco ADN bacteriano, y con <strong>baja biomasa</strong> cualquier contaminación (de quien tomó la muestra o de los reactivos) pesa mucho en la proporción. Algo parecido pasa con las cianobacterias de la hoja: los cloroplastos descienden de ellas, y parte de esas lecturas podría ser ADN de la planta mal asignado.</p>
+<p>Que un género salga arriba en la lista no lo convierte en hallazgo.</p>
+</div>
+</div>
+<p>¿Y un clasificador? Aquí no, a propósito: con 15 muestras, cada pliegue de validación cruzada tendría dos o tres muestras de prueba y los aciertos saltarían muchísimo de una partición a otra. Con tan pocas muestras, la PERMANOVA es la herramienta adecuada.</p>
+</section>
+<section id="lo-que-se-llevan-para-su-subconjunto" class="level3" data-number="4.4.6">
+<h3 data-number="4.4.6" class="anchored" data-anchor-id="lo-que-se-llevan-para-su-subconjunto"><span class="header-section-number">4.4.6</span> Lo que se llevan para su subconjunto</h3>
+<p>Antes de cualquier ACP o clasificador del <a href="./proyecto.html">proyecto</a>, respondan con sus datos:</p>
+<ol type="1">
+<li><strong>¿Hay muestras repetidas?</strong> Usen <code>perfiles_duplicados</code>, definida en el notebook de la parte 3.</li>
+<li><strong>¿Sus grupos se secuenciaron igual?</strong> Comparen lecturas y fracción sin clasificar.</li>
+<li><strong>¿Qué reinos hay en la tabla?</strong> Decidan con cuáles se quedan y por qué.</li>
+<li><strong>¿De cuántos estudios viene cada grupo?</strong> Si un grupo sale de un solo estudio, no podrán distinguir el grupo del laboratorio.</li>
+<li><strong>¿El resultado aguanta?</strong> Cambien el umbral y quiten las muestras raras.</li>
+<li><strong>¿Tiene sentido biológico?</strong> Busquen en la literatura los géneros que salgan arriba.</li>
+</ol>
+<div class="keypoints callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Puntos clave
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Los datos de microbioma son <strong>proporciones</strong>: cerrar la tabla permite comparar muestras, pero ata las columnas entre sí y deforma las distancias.</li>
+<li>La cadena composicional <strong>amalgama</strong> los taxones raros, <strong>recierra</strong>, <strong>sustituye los ceros</strong> sin cambiar el total y aplica el <strong>CLR</strong>, que no depende de la profundidad de secuenciación.</li>
+<li>La corrección <strong>no inventa señal, la destapa</strong>: con CLR, el ACP separa grupos que sin él se veían mezclados, con datos simulados y con datos reales.</li>
+<li>Importa más cuanto <strong>menos supervisado</strong> es el método: es imprescindible para ACP, distancias y agrupamientos, y casi no cambia a un bosque aleatorio.</li>
+<li>Con datos reales, un <span class="math inline">\(p\)</span> pequeño no basta: revisen duplicados, calidad, estudios de origen, sensibilidad a las decisiones y <strong>sentido biológico</strong>.</li>
+</ul>
+</div>
+</div>
+<p><strong>Siguiente capítulo:</strong> <a href="./clustering.html">Técnicas de clustering</a>. Medimos distancias entre comunidades y buscamos grupos de muestras sin mirar el metadato.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-aguilar2026" class="csl-entry" role="listitem">
+Aguilar, César, Fernando Fontove-Herrera, Anton Pashkov, et&nbsp;al. 2026. <span>«<span>MicroAgroBiome</span>: a toolkit for exploring specialized metabolism and ecological interactions in rhizosphere microbiomes of cultivated crops»</span>. <em>Nucleic Acids Research</em> 54 (D1): D1743-52. <a href="https://doi.org/10.1093/nar/gkaf1083">https://doi.org/10.1093/nar/gkaf1083</a>.
+</div>
+</div>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -354,7 +2091,8 @@ ul.task-list li input[type="checkbox"] {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -363,8 +2101,69 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -378,6 +2177,7 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -540,44 +2340,54 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -676,7 +2486,10 @@ ul.task-list li input[type="checkbox"] {
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
       <a href="./pruebas_hipotesis.html" class="pagination-link" aria-label="Pruebas de hipótesis en microbiomas">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Pruebas de hipótesis en microbiomas</span></span>
