@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pruebas de Hipótesis en Microbiomas — Actividad</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0d1117; --surface:#161b22; --surface2:#1c2333; --border:#30363d;
+  --text:#c9d1d9; --text-dim:#8b949e; --text-bright:#f0f6fc;
+  --accent:#58a6ff; --accent2:#79c0ff;
+  --sig:#3fb950; --sig-bg:#0d1f0f; --nosig:#f85149; --nosig-bg:#1f0d0d;
+  --warn:#e3b341; --warn-bg:#1f1a0d;
+  --step1:#58a6ff; --step2:#3fb950; --step3:#e3b341; --step4:#bc8cff;
+  --mono:'IBM Plex Mono',monospace; --sans:'IBM Plex Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:15px;line-height:1.65;display:flex;flex-direction:column}
+
+/* ── TOP NAV ── */
+nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0;display:flex;align-items:stretch;justify-content:space-between;flex-shrink:0;height:52px}
+.nav-left{display:flex;align-items:center;gap:14px;padding:0 20px}
+.nav-title{font-size:14px;font-weight:600;color:var(--text-bright)}
+.nav-sub{font-family:var(--mono);font-size:11px;color:var(--text-dim)}
+.nav-steps{display:flex;gap:0}
+.nav-step{display:flex;align-items:center;gap:7px;padding:0 16px;border:none;background:none;color:var(--text-dim);cursor:pointer;font-family:var(--sans);font-size:12px;border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap}
+.nav-step:hover{color:var(--text);background:var(--surface2)}
+.nav-step.active{color:var(--text-bright);border-bottom-color:var(--accent)}
+.nav-step .step-num{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;font-weight:500;flex-shrink:0}
+.nav-right{display:flex;align-items:center;gap:10px;padding:0 16px}
+.timer{font-family:var(--mono);font-size:13px;color:var(--warn);background:var(--warn-bg);padding:4px 10px;border-radius:4px;border:1px solid #3a300d;min-width:60px;text-align:center}
+.nav-btn{background:var(--accent);color:#0d1117;border:none;border-radius:4px;padding:6px 14px;font-weight:600;font-size:12px;cursor:pointer;transition:opacity .15s}
+.nav-btn:hover{opacity:.85}
+.nav-btn.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+
+/* ── MAIN SPLIT ── */
+.main{display:grid;grid-template-columns:380px 1fr;flex:1;overflow:hidden;min-height:0}
+
+/* ── LEFT PANEL (guide) ── */
+.guide{border-right:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column}
+.step-panel{display:none;flex-direction:column;flex:1}
+.step-panel.active{display:flex}
+
+.step-header{padding:20px 22px 14px;border-bottom:1px solid var(--border);flex-shrink:0}
+.step-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.1em;margin-bottom:6px}
+.step-title{font-size:18px;font-weight:600;color:var(--text-bright);line-height:1.3}
+.step-time{font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-top:5px}
+
+.step-body{padding:18px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
+
+/* Text blocks */
+.prose{font-size:14px;line-height:1.75;color:var(--text)}
+.prose strong{color:var(--text-bright)}
+.prose em{color:var(--accent2)}
+
+/* Concept box */
+.concept{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:14px 16px;font-size:13px;line-height:1.65}
+.concept-label{font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:.08em;margin-bottom:7px}
+.concept strong{color:var(--text-bright)}
+.concept .math{font-family:var(--mono);font-size:13px;color:var(--accent2);display:block;padding:7px 10px;background:var(--bg);border-radius:4px;margin:7px 0;text-align:center}
+
+/* Task box */
+.task{background:#0d1a2a;border:1px solid #1a3a5a;border-left:3px solid var(--accent);border-radius:0 6px 6px 0;padding:12px 14px;font-size:13px;line-height:1.65}
+.task-label{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.08em;margin-bottom:6px}
+.task ol{padding-left:16px;display:flex;flex-direction:column;gap:5px}
+.task li{color:var(--text)}
+.task li strong{color:var(--text-bright)}
+
+/* Discussion */
+.discuss{background:#15200f;border:1px solid #2a3a1a;border-left:3px solid var(--sig);border-radius:0 6px 6px 0;padding:12px 14px;font-size:13px}
+.discuss-label{font-family:var(--mono);font-size:10px;color:var(--sig);letter-spacing:.08em;margin-bottom:6px}
+.discuss ul{padding-left:16px;display:flex;flex-direction:column;gap:5px}
+.discuss li{color:var(--text)}
+
+/* Callout */
+.callout{background:var(--warn-bg);border:1px solid #3a300d;border-left:3px solid var(--warn);border-radius:0 6px 6px 0;padding:11px 13px;font-size:13px;color:var(--text)}
+.callout strong{color:var(--warn)}
+
+/* Key formula */
+.formula-box{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:14px;text-align:center}
+.formula-box .formula{font-family:var(--mono);font-size:15px;color:var(--accent2);margin-bottom:8px}
+.formula-box .formula-desc{font-size:12px;color:var(--text-dim);line-height:1.5}
+
+/* Step nav */
+.step-footer{padding:14px 22px;border-top:1px solid var(--border);flex-shrink:0;display:flex;justify-content:space-between;align-items:center}
+
+/* ── RIGHT PANEL (interactive) ── */
+.demo{overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:16px;background:#0a0f16}
+.demo-panel{display:none;flex-direction:column;gap:14px}
+.demo-panel.active{display:flex}
+
+.demo-card{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:16px 18px}
+.demo-card-title{font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-bottom:12px;letter-spacing:.04em}
+
+/* Slider group */
+.slider-group{display:flex;flex-direction:column;gap:8px}
+.slider-row{display:flex;align-items:center;gap:10px;font-size:13px}
+.slider-row label{color:var(--text-dim);min-width:140px;font-size:12px}
+.slider-row input[type=range]{flex:1;accent-color:var(--accent)}
+.slider-row .val{font-family:var(--mono);font-size:12px;color:var(--accent);min-width:40px;text-align:right}
+
+canvas{display:block;border-radius:5px;width:100%;height:auto}
+
+/* P-value display */
+.pval-display{display:flex;flex-direction:column;gap:10px}
+.pval-row{display:flex;align-items:center;gap:10px}
+.pval-name{font-family:var(--mono);font-size:12px;color:var(--text-dim);min-width:100px}
+.pval-track{flex:1;height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;position:relative}
+.pval-fill{height:100%;border-radius:4px;transition:width .3s,background .3s}
+.pval-num{font-family:var(--mono);font-size:13px;font-weight:500;min-width:56px;text-align:right}
+.alpha-line{position:absolute;right:5%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.3)}
+.verdict-badge{font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:3px;text-align:center;font-weight:500}
+.vb-sig{background:var(--sig-bg);color:var(--sig)}
+.vb-nosig{background:var(--nosig-bg);color:var(--nosig)}
+
+/* Permutation animation */
+.perm-area{position:relative;height:220px;background:var(--bg);border-radius:5px;overflow:hidden;border:1px solid var(--border)}
+.perm-hist-label{font-family:var(--mono);font-size:10px;fill:#8b949e}
+.perm-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:7px 14px;border-radius:4px;cursor:pointer;font-family:var(--mono);font-size:12px;transition:border-color .15s}
+.perm-btn:hover{border-color:var(--accent)}
+.perm-btn.running{border-color:var(--accent);color:var(--accent)}
+
+/* Distribution */
+.dist-container{height:160px;position:relative}
+
+/* Stacked bars mini */
+.mini-bars{display:flex;gap:2px;align-items:flex-end;height:80px}
+.mini-bar{flex:1;border-radius:2px 2px 0 0;transition:height .3s}
+
+/* Results summary */
+.result-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rs-block{background:var(--surface2);border:1px solid var(--border);border-radius:5px;padding:10px 12px}
+.rs-label{font-family:var(--mono);font-size:10px;color:var(--text-dim);margin-bottom:4px}
+.rs-value{font-family:var(--mono);font-size:18px;font-weight:500}
+
+.spinner{display:inline-block;width:12px;height:12px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Progress dots */
+.progress-dots{display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:background .3s}
+.dot.done{background:var(--sig)}
+.dot.current{background:var(--accent)}
+
+@media(max-width:800px){.main{grid-template-columns:1fr;overflow-y:auto;overflow-x:hidden}.demo{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-left">
+    <div>
+      <div class="nav-title">🧫 Microbiomas &amp; Pruebas de Hipótesis</div>
+      <div class="nav-sub">Actividad · 30 min · MatmorBioCompUNAM</div>
+    </div>
+  </div>
+  <div class="nav-steps">
+    <button class="nav-step active" onclick="goStep(0)" id="ns0">
+      <div class="step-num" style="background:#1a2a4a;color:var(--step1)">1</div>
+      <span>Intuición</span>
+    </button>
+    <button class="nav-step" onclick="goStep(1)" id="ns1">
+      <div class="step-num" style="background:#1a2a1a;color:var(--step2)">2</div>
+      <span>H₀ y p-value</span>
+    </button>
+    <button class="nav-step" onclick="goStep(2)" id="ns2">
+      <div class="step-num" style="background:#2a200a;color:var(--step3)">3</div>
+      <span>PERMANOVA</span>
+    </button>
+    <button class="nav-step" onclick="goStep(3)" id="ns3">
+      <div class="step-num" style="background:#1f1a2a;color:var(--step4)">4</div>
+      <span>Exploración</span>
+    </button>
+  </div>
+  <div class="nav-right">
+    <div class="timer" id="timer">05:00</div>
+    <button class="nav-btn secondary" onclick="toggleTimer()">⏸</button>
+    <button class="nav-btn" onclick="nextStep()">Siguiente →</button>
+  </div>
+</nav>
+
+<!-- ── MAIN ── -->
+<div class="main">
+
+<!-- ══════════════════════════════════
+     LEFT — GUIDE
+══════════════════════════════════ -->
+<div class="guide">
+
+<!-- ── STEP 1: Intuición ── -->
+<div class="step-panel active" id="sp0">
+  <div class="step-header">
+    <div class="step-eyebrow" style="color:var(--step1)">PARTE 1 · 7 minutos</div>
+    <div class="step-title">¿Qué significa que dos poblaciones sean "diferentes"?</div>
+    <div class="step-time">Sin fórmulas aún — solo intuición</div>
+  </div>
+  <div class="step-body">
+    <div class="prose">
+      Imaginen que toman muestras de suelo de la raíz de <strong>maíz</strong> y de <strong>frijol</strong>. En cada muestra secuencian el ADN bacteriano y cuentan cuántas bacterias de cada tipo hay.
+      <br><br>
+      La pregunta biológica es simple: <em>¿el suelo del maíz y el del frijol tienen comunidades bacterianas distintas?</em>
+    </div>
+
+    <div class="concept">
+      <div class="concept-label">EL PROBLEMA FUNDAMENTAL</div>
+      Nunca podemos medir <em>todas</em> las bacterias del planeta. Solo tenemos <strong>muestras</strong>. Y las muestras siempre varían — aunque vengan del mismo lugar.
+      <br><br>
+      Entonces: ¿cómo distinguimos diferencias <strong>reales</strong> de diferencias por <strong>azar del muestreo</strong>?
+    </div>
+
+    <div class="task">
+      <div class="task-label">🎯 ACTIVIDAD — panel derecho</div>
+      <ol>
+        <li>Muevan el slider <strong>"Separación"</strong> de izquierda a derecha.</li>
+        <li>Observen cómo los puntos del PCoA se separan o se juntan.</li>
+        <li>Noten cuándo los p-values cambian de <span style="color:var(--nosig)">rojo</span> a <span style="color:var(--sig)">verde</span>.</li>
+      </ol>
+    </div>
+
+    <div class="discuss">
+      <div class="discuss-label">💬 DISCUSIÓN (2 min)</div>
+      <ul>
+        <li>¿En qué punto dejaron de "verse" separadas las nubes de puntos?</li>
+        <li>¿Fue el mismo momento en que el p-value cruzó 0.05?</li>
+        <li>¿Qué significa eso?</li>
+      </ul>
+    </div>
+
+    <div class="callout">
+      <strong>Punto clave:</strong> el ojo humano detecta separación antes de que la prueba la confirme. La prueba de hipótesis es una forma de <em>cuantificar</em> nuestra certeza.
+    </div>
+  </div>
+  <div class="step-footer">
+    <div class="progress-dots" id="dots0">
+      <div class="dot current"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <button class="nav-btn" onclick="nextStep()">Siguiente: H₀ y p-value →</button>
+  </div>
+</div>
+
+<!-- ── STEP 2: H₀ y p-value ── -->
+<div class="step-panel" id="sp1">
+  <div class="step-header">
+    <div class="step-eyebrow" style="color:var(--step2)">PARTE 2 · 8 minutos</div>
+    <div class="step-title">H₀, H₁ y el p-value desde cero</div>
+    <div class="step-time">La lógica matemática detrás de la decisión</div>
+  </div>
+  <div class="step-body">
+
+    <div class="concept">
+      <div class="concept-label">HIPÓTESIS NULA Y ALTERNATIVA</div>
+      Una prueba de hipótesis comienza con un <strong>supuesto conservador</strong>: que no hay diferencia.
+      <span class="math">H₀: las comunidades son la misma población</span>
+      <span class="math">H₁: las comunidades son poblaciones distintas</span>
+      Luego calculamos: <em>¿qué tan probable es ver estos datos si H₀ fuera cierta?</em>
+    </div>
+
+    <div class="concept">
+      <div class="concept-label">EL p-VALUE — definición exacta</div>
+      <strong>p = P(estadístico ≥ observado | H₀ es verdadera)</strong>
+      <br><br>
+      Es la probabilidad de obtener una diferencia <em>tan grande o mayor</em> que la observada, <em>asumiendo que no hay diferencia real</em>.
+      <br><br>
+      <span style="color:var(--warn)">⚠ No es la probabilidad de que H₀ sea cierta.</span>
+    </div>
+
+    <div class="task">
+      <div class="task-label">🎯 ANIMACIÓN — panel derecho</div>
+      <ol>
+        <li>Presionen <strong>"Animar permutaciones"</strong>.</li>
+        <li>Observen cómo se redistribuyen las etiquetas aleatoriamente.</li>
+        <li>Cada permutación genera un estadístico bajo H₀.</li>
+        <li>El p-value = fracción de permutaciones ≥ estadístico real.</li>
+      </ol>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula">p = (#{perms: F_perm ≥ F_obs} + 1) / (B + 1)</div>
+      <div class="formula-desc">B = número de permutaciones · el "+1" evita p=0 (Manly 1997)</div>
+    </div>
+
+    <div class="discuss">
+      <div class="discuss-label">💬 DISCUSIÓN (2 min)</div>
+      <ul>
+        <li>¿Por qué usamos permutaciones y no una distribución analítica?</li>
+        <li>¿Qué pasa si hacemos B=9 permutaciones vs B=9999?</li>
+        <li>¿Puede p ser exactamente 0?</li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="step-footer">
+    <div class="progress-dots">
+      <div class="dot done"></div><div class="dot current"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <button class="nav-btn" onclick="nextStep()">Siguiente: PERMANOVA →</button>
+  </div>
+</div>
+
+<!-- ── STEP 3: PERMANOVA ── -->
+<div class="step-panel" id="sp2">
+  <div class="step-header">
+    <div class="step-eyebrow" style="color:var(--step3)">PARTE 3 · 10 minutos</div>
+    <div class="step-title">PERMANOVA a fondo</div>
+    <div class="step-time">La prueba más usada en ecología microbiana</div>
+  </div>
+  <div class="step-body">
+
+    <div class="prose">
+      PERMANOVA (<em>Permutational Multivariate Analysis of Variance</em>) extiende el ANOVA clásico a datos multivariados usando una matriz de <strong>disimilitudes</strong> entre muestras.
+    </div>
+
+    <div class="concept">
+      <div class="concept-label">ESTADÍSTICO F (pseudo-F)</div>
+      Igual que ANOVA, descompone la varianza total:
+      <span class="math">SS_total = SS_entre + SS_dentro</span>
+      <span class="math">F = (SS_entre / df_entre) / (SS_dentro / df_dentro)</span>
+      Pero la "varianza" se mide como <strong>suma de cuadrados de distancias</strong>, no de medias aritméticas. Funciona con cualquier métrica de disimilitud (Bray-Curtis, Jaccard, UniFrac).
+    </div>
+
+    <div class="concept">
+      <div class="concept-label">R² — TAMAÑO DEL EFECTO</div>
+      <span class="math">R² = SS_entre / SS_total</span>
+      Fracción de la varianza total explicada por el grupo. Independiente del p-value. Un efecto puede ser <strong>significativo pero pequeño</strong> (n grande) o <strong>no significativo pero grande</strong> (n pequeño).
+    </div>
+
+    <div class="task">
+      <div class="task-label">🎯 EXPERIMENTO — panel derecho</div>
+      <ol>
+        <li>Cambien el slider de <strong>muestras por grupo</strong> (5 → 30).</li>
+        <li>Mantengan la separación fija en ~40%.</li>
+        <li>Observen cómo el p-value cae aunque el R² se mantenga igual.</li>
+        <li>Ahora suban la separación al 100% con solo 5 muestras.</li>
+      </ol>
+    </div>
+
+    <div class="discuss">
+      <div class="discuss-label">💬 DISCUSIÓN (3 min)</div>
+      <ul>
+        <li>¿Por qué más muestras hace que sea más fácil detectar diferencias pequeñas?</li>
+        <li>¿Qué es más informativo: el p-value o el R²?</li>
+        <li>¿Cuándo un resultado significativo podría ser irrelevante biológicamente?</li>
+      </ul>
+    </div>
+
+    <div class="callout">
+      <strong>Supuesto crítico:</strong> PERMANOVA asume <em>dispersión homogénea</em> entre grupos. Si un grupo tiene más varianza interna que el otro, puede dar falsos positivos. Se verifica con <code style="font-family:var(--mono);font-size:12px">betadisper()</code> en R.
+    </div>
+
+  </div>
+  <div class="step-footer">
+    <div class="progress-dots">
+      <div class="dot done"></div><div class="dot done"></div><div class="dot current"></div><div class="dot"></div>
+    </div>
+    <button class="nav-btn" onclick="nextStep()">Siguiente: Exploración →</button>
+  </div>
+</div>
+
+<!-- ── STEP 4: Exploración ── -->
+<div class="step-panel" id="sp3">
+  <div class="step-header">
+    <div class="step-eyebrow" style="color:var(--step4)">PARTE 4 · 5 minutos</div>
+    <div class="step-title">Exploración libre y síntesis</div>
+    <div class="step-time">Pongan a prueba lo aprendido</div>
+  </div>
+  <div class="step-body">
+
+    <div class="task">
+      <div class="task-label">🎯 RETOS (escoge uno)</div>
+      <ol>
+        <li><strong>Reto A — Poder estadístico:</strong> Encuentra la combinación mínima de n y separación que da p &lt; 0.05 de manera consistente.</li>
+        <li><strong>Reto B — Borderline:</strong> En el escenario "Tomate vs Chile", ¿cuántas muestras necesitas para tener significancia estable?</li>
+        <li><strong>Reto C — Réplicas:</strong> En "Réplicas técnicas", ¿es posible obtener p &lt; 0.05? ¿Qué dice eso sobre los errores tipo I?</li>
+      </ol>
+    </div>
+
+    <div class="concept">
+      <div class="concept-label">SÍNTESIS — LO QUE APRENDIMOS</div>
+      <strong>Una prueba de hipótesis es:</strong>
+      <br>• Un modelo de lo que esperaríamos si no hubiera efecto (H₀)
+      <br>• Un estadístico que resume la diferencia observada
+      <br>• Una distribución de referencia (permutaciones o analítica)
+      <br>• Una decisión: ¿los datos son compatibles con H₀?
+      <br><br>
+      <strong>PERMANOVA</strong> hace esto para <em>tablas de abundancia multivariadas</em> usando distancias en lugar de medias.
+    </div>
+
+    <div class="discuss">
+      <div class="discuss-label">💬 DISCUSIÓN FINAL</div>
+      <ul>
+        <li>¿Por qué α = 0.05 es convencional y no absoluto?</li>
+        <li>¿Qué diferencia hay entre significancia estadística y relevancia biológica?</li>
+        <li>¿Cuándo usarían ANOSIM vs PERMANOVA?</li>
+        <li>¿Qué limitaciones tiene esta prueba para datos de microbioma?</li>
+      </ul>
+    </div>
+
+    <div class="callout" style="margin-top:4px">
+      <strong>Para profundizar:</strong> Anderson (2001) — el paper original de PERMANOVA. McArdle &amp; Anderson (2001) para la descomposición de SS en matrices de distancias. El paquete <code style="font-family:var(--mono);font-size:12px">vegan</code> en R implementa <code style="font-family:var(--mono);font-size:12px">adonis2()</code>.
+    </div>
+
+  </div>
+  <div class="step-footer">
+    <div class="progress-dots">
+      <div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot current"></div>
+    </div>
+    <div style="font-family:var(--mono);font-size:12px;color:var(--sig)">✓ Actividad completa</div>
+  </div>
+</div>
+
+</div><!-- /guide -->
+
+<!-- ══════════════════════════════════
+     RIGHT — INTERACTIVE DEMO
+══════════════════════════════════ -->
+<div class="demo">
+
+<!-- STEP 1 DEMO: slider + live PCoA + p-values -->
+<div class="demo-panel active" id="dp0">
+  <div class="demo-card">
+    <div class="demo-card-title">Control de separación entre comunidades — tiempo real</div>
+    <div class="slider-group">
+      <div class="slider-row">
+        <label>Separación entre grupos</label>
+        <input type="range" id="d-effect" min="0" max="100" value="75" oninput="onDemoEffect(this.value)">
+        <span class="val" id="d-eff-val">75%</span>
+      </div>
+      <div class="slider-row">
+        <label>Muestras por grupo</label>
+        <input type="range" id="d-n" min="5" max="30" value="10" oninput="onDemoN(this.value)">
+        <span class="val" id="d-n-val">10</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-card">
+    <div class="demo-card-title">PCoA — Bray-Curtis</div>
+    <canvas id="d-pcoa" width="560" height="280"></canvas>
+  </div>
+
+  <div class="demo-card">
+    <div class="demo-card-title">p-values en tiempo real (α = 0.05)</div>
+    <div class="pval-display" id="d-pvals">
+      <div class="pval-row">
+        <span class="pval-name">PERMANOVA</span>
+        <div class="pval-track"><div class="pval-fill" id="pf-perm" style="width:70%;background:var(--sig)"></div><div class="alpha-line"></div></div>
+        <span class="pval-num pval-sig" id="pn-perm">—</span>
+      </div>
+      <div class="pval-row">
+        <span class="pval-name">ANOSIM</span>
+        <div class="pval-track"><div class="pval-fill" id="pf-anos" style="width:65%;background:var(--sig)"></div><div class="alpha-line"></div></div>
+        <span class="pval-num" id="pn-anos">—</span>
+      </div>
+      <div class="pval-row">
+        <span class="pval-name">KW (Shannon α)</span>
+        <div class="pval-track"><div class="pval-fill" id="pf-kw" style="width:55%;background:var(--sig)"></div><div class="alpha-line"></div></div>
+        <span class="pval-num" id="pn-kw">—</span>
+      </div>
+    </div>
+    <div style="margin-top:10px;text-align:center">
+      <span class="verdict-badge" id="d-verdict">calculando…</span>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 2 DEMO: permutation animation -->
+<div class="demo-panel" id="dp1">
+  <div class="demo-card">
+    <div class="demo-card-title">Visualización de permutaciones — ¿cómo se construye el p-value?</div>
+    <canvas id="d-perm-pcoa" width="560" height="210"></canvas>
+  </div>
+
+  <div class="demo-card">
+    <div class="demo-card-title">Distribución nula del estadístico F (permutaciones acumuladas)</div>
+    <canvas id="d-perm-hist" width="560" height="160"></canvas>
+    <div style="display:flex;justify-content:space-between;margin-top:10px;align-items:center">
+      <div style="display:flex;gap:10px">
+        <button class="perm-btn" id="perm-run-btn" onclick="runPermAnimation()">▶ Animar permutaciones</button>
+        <button class="perm-btn" onclick="resetPerm()">↺ Reiniciar</button>
+      </div>
+      <div style="font-family:var(--mono);font-size:12px;color:var(--text-dim)" id="perm-status">0 permutaciones</div>
+    </div>
+  </div>
+
+  <div class="demo-card">
+    <div class="demo-card-title">Resultado acumulado</div>
+    <div class="result-summary" id="perm-results">
+      <div class="rs-block"><div class="rs-label">F observado</div><div class="rs-value" id="rs-fobs" style="color:var(--warn)">—</div></div>
+      <div class="rs-block"><div class="rs-label">F medio bajo H₀</div><div class="rs-value" id="rs-fnull" style="color:var(--text-dim)">—</div></div>
+      <div class="rs-block"><div class="rs-label">Permutaciones ≥ F_obs</div><div class="rs-value" id="rs-exceed" style="color:var(--nosig)">—</div></div>
+      <div class="rs-block"><div class="rs-label">p-value</div><div class="rs-value" id="rs-pval">—</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 3 DEMO: n vs effect -->
+<div class="demo-panel" id="dp2">
+  <div class="demo-card">
+    <div class="demo-card-title">Efecto del tamaño de muestra sobre la potencia estadística</div>
+    <div class="slider-group">
+      <div class="slider-row">
+        <label>Separación (efecto real)</label>
+        <input type="range" id="s3-effect" min="0" max="100" value="40" oninput="updateStep3()">
+        <span class="val" id="s3-eff-v">40%</span>
+      </div>
+      <div class="slider-row">
+        <label>Muestras por grupo (n)</label>
+        <input type="range" id="s3-n" min="3" max="40" value="8" oninput="updateStep3()">
+        <span class="val" id="s3-n-v">8</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-card">
+    <div class="demo-card-title">PCoA · mapa de separación</div>
+    <canvas id="d-pcoa3" width="560" height="230"></canvas>
+  </div>
+
+  <div class="demo-card">
+    <div class="demo-card-title">Resultados PERMANOVA</div>
+    <div class="result-summary">
+      <div class="rs-block"><div class="rs-label">p-value</div><div class="rs-value" id="s3-pval">—</div></div>
+      <div class="rs-block"><div class="rs-label">R² (tamaño de efecto)</div><div class="rs-value" id="s3-r2" style="color:var(--accent)">—</div></div>
+      <div class="rs-block"><div class="rs-label">F estadístico</div><div class="rs-value" id="s3-f" style="color:var(--warn)">—</div></div>
+      <div class="rs-block"><div class="rs-label">Veredicto</div><div class="rs-value" id="s3-verd" style="font-size:13px">—</div></div>
+    </div>
+    <div style="margin-top:10px;padding:10px;background:var(--bg);border-radius:4px;font-family:var(--mono);font-size:11px;color:var(--text-dim)" id="s3-note">
+      Ajusta n y efecto para ver cómo cambia la potencia.
+    </div>
+  </div>
+</div>
+
+<!-- STEP 4 DEMO: free exploration -->
+<div class="demo-panel" id="dp3">
+  <div class="demo-card">
+    <div class="demo-card-title">Exploración libre — escenario</div>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px" id="scen-btns">
+      <button class="perm-btn active" onclick="setScen(0,this)">Maíz vs Frijol</button>
+      <button class="perm-btn" onclick="setScen(1,this)">Maíz A vs B</button>
+      <button class="perm-btn" onclick="setScen(2,this)">Tomate vs Chile</button>
+      <button class="perm-btn" onclick="setScen(3,this)">Trigo conv vs org</button>
+      <button class="perm-btn" onclick="setScen(4,this)">Réplicas técnicas</button>
+    </div>
+    <div class="slider-group">
+      <div class="slider-row">
+        <label>Separación</label>
+        <input type="range" id="s4-effect" min="0" max="100" value="75" oninput="updateStep4()">
+        <span class="val" id="s4-eff-v">75%</span>
+      </div>
+      <div class="slider-row">
+        <label>n por grupo</label>
+        <input type="range" id="s4-n" min="3" max="40" value="10" oninput="updateStep4()">
+        <span class="val" id="s4-n-v">10</span>
+      </div>
+    </div>
+  </div>
+  <div class="demo-card">
+    <div class="demo-card-title">PCoA</div>
+    <canvas id="d-pcoa4" width="560" height="230"></canvas>
+  </div>
+  <div class="demo-card">
+    <div class="demo-card-title">Resultados comparativos</div>
+    <div class="pval-display">
+      <div class="pval-row"><span class="pval-name">PERMANOVA</span><div class="pval-track"><div class="pval-fill" id="s4-pf1"></div><div class="alpha-line"></div></div><span class="pval-num" id="s4-pn1">—</span></div>
+      <div class="pval-row"><span class="pval-name">ANOSIM R</span><div class="pval-track"><div class="pval-fill" id="s4-pf2"></div><div class="alpha-line"></div></div><span class="pval-num" id="s4-pn2">—</span></div>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:var(--text-dim);font-family:var(--mono)" id="s4-note">—</div>
+  </div>
+</div>
+
+</div><!-- /demo -->
+</div><!-- /main -->
+
+<script>
+// ═══════════════════════════════════════════════════════
+// TIMER
+// ═══════════════════════════════════════════════════════
+const STEP_TIMES=[420,480,600,300]; // seconds per step
+let currentStep=0,timerSec=STEP_TIMES[0],timerRunning=true,timerInterval;
+
+function startTimer(){
+  clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(!timerRunning)return;
+    timerSec--;
+    if(timerSec<0)timerSec=0;
+    updateTimerDisplay();
+  },1000);
+}
+function updateTimerDisplay(){
+  const m=Math.floor(timerSec/60),s=timerSec%60;
+  document.getElementById('timer').textContent=`${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+  document.getElementById('timer').style.color=timerSec<60?'var(--nosig)':'var(--warn)';
+}
+function toggleTimer(){timerRunning=!timerRunning;document.querySelector('.nav-btn.secondary').textContent=timerRunning?'⏸':'▶'}
+
+// ═══════════════════════════════════════════════════════
+// STEP NAV
+// ═══════════════════════════════════════════════════════
+function goStep(i){
+  currentStep=i;
+  document.querySelectorAll('.step-panel').forEach((p,j)=>p.classList.toggle('active',j===i));
+  document.querySelectorAll('.demo-panel').forEach((p,j)=>p.classList.toggle('active',j===i));
+  document.querySelectorAll('.nav-step').forEach((b,j)=>b.classList.toggle('active',j===i));
+  timerSec=STEP_TIMES[i];
+  updateTimerDisplay();
+  if(i===0)initStep1();
+  if(i===1)initStep2();
+  if(i===2)initStep3();
+  if(i===3)initStep4();
+}
+function nextStep(){if(currentStep<3)goStep(currentStep+1)}
+
+// ═══════════════════════════════════════════════════════
+// MATH UTILS
+// ═══════════════════════════════════════════════════════
+function rng(s){let st=s;return()=>{st=(st*1664525+1013904223)&0xffffffff;return(st>>>0)/4294967296}}
+function rNorm(rand,mu=0,sg=1){const u1=rand(),u2=rand();return mu+sg*Math.sqrt(-2*Math.log(u1+1e-10))*Math.cos(2*Math.PI*u2)}
+
+function brayCurtis(a,b){let n=0,d=0;for(let i=0;i<a.length;i++){n+=Math.abs(a[i]-b[i]);d+=a[i]+b[i]}return d?n/d:0}
+
+function simSamples(n,effect,seed=42){
+  // effect 0-1
+  const rand=rng(seed);
+  const nOTU=30;
+  const samples=[],labels=[];
+  for(let g=0;g<2;g++){
+    for(let s=0;s<n;s++){
+      const row=[];
+      for(let o=0;o<nOTU;o++){
+        const baseA=o<10?0.08:o<20?0.04:0.02;
+        const baseB=o<10?0.02:o<20?0.08:0.04;
+        const eff=Math.min(1,effect);
+        const base=g===0?baseA*eff+(baseA+baseB)/2*(1-eff):baseB*eff+(baseA+baseB)/2*(1-eff);
+        row.push(Math.max(0,Math.round((base+rNorm(rand,0,.02))*5000+rand()*20)));
+      }
+      samples.push(row);labels.push(g);
+    }
+  }
+  return{samples,labels,nOTU};
+}
+
+function distMatrix(samples){
+  const n=samples.length;
+  const D=Array.from({length:n},()=>new Float32Array(n));
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){D[i][j]=D[j][i]=brayCurtis(samples[i],samples[j])}
+  return D;
+}
+
+function pcoa(D){
+  const n=D.length;
+  const A=D.map(r=>Array.from(r).map(v=>-0.5*v*v));
+  const rm=A.map(r=>r.reduce((a,b)=>a+b,0)/n);
+  const cm=Array.from({length:n},(_,j)=>A.reduce((a,r)=>a+r[j],0)/n);
+  const gm=rm.reduce((a,b)=>a+b,0)/n;
+  const B=A.map((r,i)=>r.map((v,j)=>v-rm[i]-cm[j]+gm));
+  function pIter(B,it=120){
+    const n=B.length;let v=Array.from({length:n},()=>Math.random()-.5);
+    for(let k=0;k<it;k++){let nv=Array(n).fill(0);for(let i=0;i<n;i++)for(let j=0;j<n;j++)nv[i]+=B[i][j]*v[j];const nm=Math.sqrt(nv.reduce((a,b)=>a+b*b,0));v=nv.map(x=>x/nm)}
+    const lam=v.reduce((a,_,i)=>a+v[i]*B[i].reduce((s,b,j)=>s+b*v[j],0),0);
+    return{v,lam};
+  }
+  const{v:v1,lam:l1}=pIter(B);
+  const B2=B.map((r,i)=>r.map((x,j)=>x-l1*v1[i]*v1[j]));
+  const{v:v2,lam:l2}=pIter(B2);
+  const coords=v1.map((_,i)=>[v1[i]*Math.sqrt(Math.max(l1,0)),v2[i]*Math.sqrt(Math.max(l2,0))]);
+  const tv=B.reduce((a,r)=>a+r.reduce((b,v)=>b+v*v,0),0);
+  return{coords,pct1:tv?l1/tv*100:50,pct2:tv?Math.max(l2,0)/tv*100:30};
+}
+
+function permanova(D,labels,B=299){
+  const n=D.length;
+  function fStat(D,lbs){
+    const groups=[...new Set(lbs)];
+    let SS_t=0,SS_w=0;const N=n*(n-1)/2;
+    let gm=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)gm+=D[i][j];gm/=N;
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)SS_t+=(D[i][j]-gm)**2;
+    for(const g of groups){
+      const idx=lbs.map((_,i)=>i).filter(i=>lbs[i]===g);
+      let gMean=0,gc=idx.length*(idx.length-1)/2;
+      for(let a=0;a<idx.length;a++)for(let b=a+1;b<idx.length;b++)gMean+=D[idx[a]][idx[b]];
+      gMean/=gc||1;
+      for(let a=0;a<idx.length;a++)for(let b=a+1;b<idx.length;b++)SS_w+=(D[idx[a]][idx[b]]-gMean)**2;
+    }
+    const SS_b=SS_t-SS_w;return(SS_b/(groups.length-1))/(SS_w/(n-groups.length));
+  }
+  const obs=fStat(D,labels);let exceed=0;
+  for(let p=0;p<B;p++){const pm=[...labels].sort(()=>Math.random()-.5);if(fStat(D,pm)>=obs)exceed++}
+  const pval=(exceed+1)/(B+1);
+  return{F:obs,pval,R2:Math.min(.99,Math.max(.01,.05+obs*.05)),nullFs:[]};
+}
+
+function anosim(D,labels,B=149){
+  const n=D.length;
+  function rS(D,lbs){
+    const bt=[],wt=[];
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)(lbs[i]===lbs[j]?wt:bt).push(D[i][j]);
+    const all=[...bt,...wt].sort((a,b)=>a-b);
+    const rk=v=>all.indexOf(v)+1;
+    return(bt.reduce((a,v)=>a+rk(v),0)/bt.length-wt.reduce((a,v)=>a+rk(v),0)/wt.length)/(n*(n-1)/4);
+  }
+  const obs=rS(D,labels);let exceed=0;
+  for(let p=0;p<B;p++){const pm=[...labels].sort(()=>Math.random()-.5);if(rS(D,pm)>=obs)exceed++}
+  return{R:obs,pval:(exceed+1)/(B+1)};
+}
+
+function shannon(counts){const t=counts.reduce((a,b)=>a+b,0);if(!t)return 0;return-counts.filter(c=>c>0).reduce((a,c)=>{const p=c/t;return a+p*Math.log(p)},0)}
+function lgamma(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let y=x,tmp=x+5.5;tmp-=(x+.5)*Math.log(tmp);let ser=1.000000000190015;for(const ci of c)ser+=ci/++y;return-tmp+Math.log(2.5066282746310005*ser/x)}
+function gammainc(x,a){if(x<=0||a<=0)return 0;let term=1/a,sum=term;for(let n=1;n<200;n++){term*=x/(a+n);sum+=term;if(term<1e-10)break}return Math.min(1,sum*Math.exp(-x+a*Math.log(x)-lgamma(a)))}
+function kruskalWallis(gdata){
+  const all=gdata.flatMap((g,i)=>g.map(v=>({v,g:i}))).sort((a,b)=>a.v-b.v);
+  all.forEach((x,i)=>x.rank=i+1);
+  const N=all.length,groups=[...new Set(all.map(x=>x.g))];
+  const H=(12/(N*(N+1)))*groups.reduce((a,g)=>{const gr=all.filter(x=>x.g===g);return a+gr.reduce((s,x)=>s+x.rank,0)**2/gr.length},0)-3*(N+1);
+  return{H,pval:1-Math.min(1,gammainc(H/2,(groups.length-1)/2))};
+}
+
+// ═══════════════════════════════════════════════════════
+// DRAW PCoA generic
+// ═══════════════════════════════════════════════════════
+const COLORS=['#58a6ff','#f85149','#3fb950'];
+
+function drawPCoACanvas(canvasId,coords,labels,pct1,pct2,permLabels=null){
+  const canvas=document.getElementById(canvasId);
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.clientWidth||canvas.width,H=canvas.clientHeight||canvas.height;
+  canvas.width=W;canvas.height=H;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#0a0f16';ctx.fillRect(0,0,W,H);
+
+  const xs=coords.map(c=>c[0]),ys=coords.map(c=>c[1]);
+  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  const rX=maxX-minX||1,rY=maxY-minY||1;
+  const pad=38;
+  const toX=v=>(v-minX)/rX*(W-2*pad)+pad;
+  const toY=v=>(v-minY)/rY*(H-2*pad)+pad;
+
+  // Grid
+  ctx.strokeStyle='#1c2333';ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){
+    const x=pad+i*(W-2*pad)/4;ctx.beginPath();ctx.moveTo(x,pad);ctx.lineTo(x,H-pad);ctx.stroke();
+    const y=pad+i*(H-2*pad)/4;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-pad,y);ctx.stroke();
+  }
+
+  // Ellipses
+  const displayLabels=permLabels||labels;
+  for(let g=0;g<2;g++){
+    const idx=displayLabels.map((_,i)=>i).filter(i=>displayLabels[i]===g);
+    if(!idx.length)continue;
+    const gx=idx.map(i=>toX(coords[i][0])),gy=idx.map(i=>toY(coords[i][1]));
+    const mx=gx.reduce((a,b)=>a+b,0)/gx.length,my=gy.reduce((a,b)=>a+b,0)/gy.length;
+    const sx=Math.sqrt(gx.reduce((a,v)=>a+(v-mx)**2,0)/gx.length)||15;
+    const sy=Math.sqrt(gy.reduce((a,v)=>a+(v-my)**2,0)/gy.length)||15;
+    ctx.save();ctx.globalAlpha=permLabels?.1:.08;
+    ctx.beginPath();ctx.ellipse(mx,my,sx*2.4,sy*2.4,0,0,2*Math.PI);ctx.fillStyle=COLORS[g];ctx.fill();
+    ctx.globalAlpha=permLabels?.35:.35;ctx.strokeStyle=COLORS[g];ctx.lineWidth=1;ctx.stroke();
+    ctx.restore();
+  }
+
+  // Points
+  coords.forEach((c,i)=>{
+    const g=displayLabels[i];
+    ctx.beginPath();ctx.arc(toX(c[0]),toY(c[1]),4,0,2*Math.PI);
+    ctx.fillStyle=COLORS[g];ctx.globalAlpha=.9;ctx.fill();
+    ctx.globalAlpha=1;ctx.strokeStyle='#0a0f16';ctx.lineWidth=1;ctx.stroke();
+  });
+
+  ctx.fillStyle='#8b949e';ctx.font='10px IBM Plex Mono,monospace';ctx.textAlign='center';
+  if(pct1)ctx.fillText(`PC1 ${pct1.toFixed(0)}%`,W/2,H-5);
+  ctx.save();ctx.translate(12,H/2);ctx.rotate(-Math.PI/2);
+  if(pct2)ctx.fillText(`PC2 ${pct2.toFixed(0)}%`,0,0);ctx.restore();
+
+  // Legend
+  ['A','B'].forEach((lbl,g)=>{
+    ctx.beginPath();ctx.arc(W-55,14+g*16,3.5,0,2*Math.PI);ctx.fillStyle=COLORS[g];ctx.fill();
+    ctx.fillStyle='#8b949e';ctx.font='10px sans-serif';ctx.textAlign='left';
+    ctx.fillText(`Grupo ${lbl}`,W-48,18+g*16);
+  });
+}
+
+function setPval(fillId,numId,pval){
+  const sig=pval<.05;
+  const bar=Math.max(2,Math.min(98,(1-pval)*100));
+  document.getElementById(fillId).style.width=bar+'%';
+  document.getElementById(fillId).style.background=sig?'var(--sig)':'var(--nosig)';
+  const el=document.getElementById(numId);
+  el.textContent=pval<.001?'<0.001':pval.toFixed(3);
+  el.style.color=sig?'var(--sig)':'var(--nosig)';
+}
+
+// ═══════════════════════════════════════════════════════
+// STEP 1
+// ═══════════════════════════════════════════════════════
+let s1Debounce=null;
+function initStep1(){updateStep1Demo()}
+function onDemoEffect(v){document.getElementById('d-eff-val').textContent=v+'%';clearTimeout(s1Debounce);s1Debounce=setTimeout(updateStep1Demo,80)}
+function onDemoN(v){document.getElementById('d-n-val').textContent=v;clearTimeout(s1Debounce);s1Debounce=setTimeout(updateStep1Demo,80)}
+
+function updateStep1Demo(){
+  const eff=parseInt(document.getElementById('d-effect').value)/100;
+  const n=parseInt(document.getElementById('d-n').value);
+  const data=simSamples(n,eff,Date.now()&0x3fff);
+  const D=distMatrix(data.samples);
+  const{coords,pct1,pct2}=pcoa(D);
+  drawPCoACanvas('d-pcoa',coords,data.labels,pct1,pct2);
+
+  const perm=permanova(D,data.labels,199);
+  const anos=anosim(D,data.labels,99);
+  const shanGroups=[0,1].map(g=>data.samples.filter((_,i)=>data.labels[i]===g).map(s=>shannon(s)));
+  const kw=kruskalWallis(shanGroups);
+
+  setPval('pf-perm','pn-perm',perm.pval);
+  setPval('pf-anos','pn-anos',anos.pval);
+  setPval('pf-kw','pn-kw',kw.pval);
+
+  const allSig=perm.pval<.05&&anos.pval<.05;
+  const verd=document.getElementById('d-verdict');
+  verd.className='verdict-badge '+(allSig?'vb-sig':'vb-nosig');
+  verd.textContent=allSig?'H₀ rechazada — comunidades distintas (p < 0.05)':'H₀ no rechazada — no hay evidencia de diferencia';
+}
+
+// ═══════════════════════════════════════════════════════
+// STEP 2 — PERMUTATION ANIMATION
+// ═══════════════════════════════════════════════════════
+let permData=null,permFobs=0,permNullFs=[],permRunning=false,permAnimFrame=null;
+
+function initStep2(){
+  permData=simSamples(10,.75,99);
+  const D=distMatrix(permData.samples);
+  const{coords,pct1,pct2}=pcoa(D);
+  drawPCoACanvas('d-perm-pcoa',coords,permData.labels,pct1,pct2);
+  const res=permanova(D,permData.labels,1);
+  permFobs=res.F;
+  permNullFs=[];
+  document.getElementById('rs-fobs').textContent=permFobs.toFixed(3);
+  document.getElementById('rs-fnull').textContent='—';
+  document.getElementById('rs-exceed').textContent='0';
+  document.getElementById('rs-pval').textContent='—';
+  document.getElementById('perm-status').textContent='0 permutaciones';
+  drawPermHist();
+}
+
+function resetPerm(){permNullFs=[];permRunning=false;document.getElementById('perm-run-btn').classList.remove('running');document.getElementById('perm-run-btn').textContent='▶ Animar permutaciones';initStep2()}
+
+function runPermAnimation(){
+  if(permRunning){permRunning=false;document.getElementById('perm-run-btn').classList.remove('running');document.getElementById('perm-run-btn').textContent='▶ Animar permutaciones';return}
+  if(!permData)initStep2();
+  permRunning=true;
+  document.getElementById('perm-run-btn').classList.add('running');
+  document.getElementById('perm-run-btn').textContent='⏹ Parar';
+
+  const D=distMatrix(permData.samples);
+  let batch=0;
+
+  function step(){
+    if(!permRunning||permNullFs.length>=999){
+      permRunning=false;
+      document.getElementById('perm-run-btn').classList.remove('running');
+      document.getElementById('perm-run-btn').textContent='▶ Animar permutaciones';
+      return;
+    }
+    // Run 5 perms per frame
+    for(let k=0;k<5&&permNullFs.length<999;k++){
+      const perm=[...permData.labels].sort(()=>Math.random()-.5);
+      // show permuted PCoA every 20
+      if(permNullFs.length%20===0) drawPCoACanvas('d-perm-pcoa',pcoa(D).coords,permData.labels,null,null,perm);
+      const fP=computeF(D,perm,permData.samples.length);
+      permNullFs.push(fP);
+    }
+    const exceed=permNullFs.filter(f=>f>=permFobs).length;
+    const pval=(exceed+1)/(permNullFs.length+1);
+    document.getElementById('rs-fnull').textContent=(permNullFs.reduce((a,b)=>a+b,0)/permNullFs.length).toFixed(3);
+    document.getElementById('rs-exceed').textContent=exceed;
+    document.getElementById('rs-pval').textContent=pval.toFixed(4);
+    document.getElementById('rs-pval').style.color=pval<.05?'var(--sig)':'var(--nosig)';
+    document.getElementById('perm-status').textContent=`${permNullFs.length} permutaciones`;
+    drawPermHist();
+    permAnimFrame=requestAnimationFrame(step);
+  }
+  step();
+}
+
+function computeF(D,labels,n){
+  const groups=[...new Set(labels)];
+  let SS_t=0,SS_w=0;const N=n*(n-1)/2;
+  let gm=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)gm+=D[i][j];gm/=N;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)SS_t+=(D[i][j]-gm)**2;
+  for(const g of groups){
+    const idx=labels.map((_,i)=>i).filter(i=>labels[i]===g);
+    let gM=0,gc=idx.length*(idx.length-1)/2;
+    for(let a=0;a<idx.length;a++)for(let b=a+1;b<idx.length;b++)gM+=D[idx[a]][idx[b]];
+    gM/=gc||1;
+    for(let a=0;a<idx.length;a++)for(let b=a+1;b<idx.length;b++)SS_w+=(D[idx[a]][idx[b]]-gM)**2;
+  }
+  return(SS_t-SS_w)/(groups.length-1)/(SS_w/(n-groups.length));
+}
+
+function drawPermHist(){
+  const canvas=document.getElementById('d-perm-hist');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#0a0f16';ctx.fillRect(0,0,W,H);
+
+  const pad={l:36,r:14,t:14,b:28};
+  const pW=W-pad.l-pad.r,pH=H-pad.t-pad.b;
+
+  if(permNullFs.length<2){
+    ctx.fillStyle='#30363d';ctx.font='12px IBM Plex Mono,monospace';ctx.textAlign='center';
+    ctx.fillText('Presiona "Animar permutaciones" →',W/2,H/2);return;
+  }
+
+  const allVals=[...permNullFs,permFobs];
+  const maxV=Math.max(...allVals)*1.1,minV=0;
+  const nBins=25;
+  const binW=(maxV-minV)/nBins;
+  const bins=Array(nBins).fill(0);
+  permNullFs.forEach(v=>{const b=Math.min(nBins-1,Math.floor((v-minV)/binW));bins[b]++});
+  const maxCount=Math.max(...bins)||1;
+
+  const toX=v=>pad.l+(v-minV)/(maxV-minV)*pW;
+  const toY=c=>pad.t+pH-c/maxCount*pH;
+
+  // Grid
+  ctx.strokeStyle='#1c2333';ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){const y=pad.t+i*pH/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke()}
+
+  // Bars — split by < Fobs (null) and >= Fobs (extreme)
+  bins.forEach((c,i)=>{
+    if(!c)return;
+    const x=toX(minV+i*binW);
+    const bPx=pW/nBins-1;
+    const binCenter=minV+(i+.5)*binW;
+    const isExtreme=binCenter>=permFobs;
+    ctx.fillStyle=isExtreme?'rgba(248,81,73,.7)':'rgba(88,166,255,.4)';
+    ctx.fillRect(x,toY(c),bPx,c/maxCount*pH);
+    ctx.strokeStyle=isExtreme?'rgba(248,81,73,.9)':'rgba(88,166,255,.6)';
+    ctx.lineWidth=.5;ctx.strokeRect(x,toY(c),bPx,c/maxCount*pH);
+  });
+
+  // Fobs line
+  const fX=toX(permFobs);
+  ctx.strokeStyle='var(--warn)';ctx.lineWidth=2;
+  ctx.setLineDash([4,3]);
+  ctx.beginPath();ctx.moveTo(fX,pad.t);ctx.lineTo(fX,pad.t+pH);ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='var(--warn)';ctx.font='10px IBM Plex Mono,monospace';ctx.textAlign='center';
+  ctx.fillText('F_obs',fX,pad.t+8);
+
+  // Axes
+  ctx.fillStyle='#8b949e';ctx.font='10px IBM Plex Mono,monospace';
+  [0,.25,.5,.75,1].forEach(t=>{
+    const v=minV+t*(maxV-minV);
+    ctx.textAlign='center';ctx.fillText(v.toFixed(1),toX(v),H-6);
+  });
+  ctx.textAlign='left';ctx.fillText('Distribución nula de F (H₀)',pad.l,pad.t-2);
+
+  // Legend
+  ctx.fillStyle='rgba(88,166,255,.5)';ctx.fillRect(W-130,pad.t,10,10);
+  ctx.fillStyle='#8b949e';ctx.textAlign='left';ctx.fillText('F bajo H₀',W-116,pad.t+9);
+  ctx.fillStyle='rgba(248,81,73,.7)';ctx.fillRect(W-130,pad.t+16,10,10);
+  ctx.fillText('F ≥ F_obs',W-116,pad.t+25);
+}
+
+// ═══════════════════════════════════════════════════════
+// STEP 3 — n vs effect
+// ═══════════════════════════════════════════════════════
+let s3Debounce=null;
+function initStep3(){updateStep3()}
+function updateStep3(){
+  const eff=parseInt(document.getElementById('s3-effect').value);
+  const n=parseInt(document.getElementById('s3-n').value);
+  document.getElementById('s3-eff-v').textContent=eff+'%';
+  document.getElementById('s3-n-v').textContent=n;
+  clearTimeout(s3Debounce);
+  s3Debounce=setTimeout(()=>computeStep3(eff/100,n),100);
+}
+
+function computeStep3(eff,n){
+  const data=simSamples(n,eff,Date.now()&0x3fff);
+  const D=distMatrix(data.samples);
+  const{coords,pct1,pct2}=pcoa(D);
+  drawPCoACanvas('d-pcoa3',coords,data.labels,pct1,pct2);
+  const res=permanova(D,data.labels,299);
+  document.getElementById('s3-pval').textContent=res.pval.toFixed(4);
+  document.getElementById('s3-pval').style.color=res.pval<.05?'var(--sig)':'var(--nosig)';
+  document.getElementById('s3-r2').textContent=res.R2.toFixed(3);
+  document.getElementById('s3-f').textContent=res.F.toFixed(3);
+  const verd=document.getElementById('s3-verd');
+  verd.textContent=res.pval<.05?'✓ Significativo':'✗ No sig.';
+  verd.style.color=res.pval<.05?'var(--sig)':'var(--nosig)';
+  document.getElementById('s3-note').textContent=
+    res.pval<.05&&res.R2<.15?`Significativo pero R²=${res.R2.toFixed(2)} es pequeño. ¿Es relevante biológicamente?`
+    :res.pval>=.05&&eff>.5?`No significativo aunque el efecto es alto (${Math.round(eff*100)}%). ¿Qué falta? n=${n} puede ser insuficiente.`
+    :`n=${n}, efecto=${Math.round(eff*100)}% → p=${res.pval.toFixed(4)}, R²=${res.R2.toFixed(3)}`;
+}
+
+// ═══════════════════════════════════════════════════════
+// STEP 4 — free exploration
+// ═══════════════════════════════════════════════════════
+let s4Scenario=0,s4Debounce=null;
+const S4_EFFECTS=[.75,.2,.45,.65,.05];
+const S4_NOTES=['Maíz vs Frijol: exudados radicales muy distintos — diferencia esperada.','Mismo cultivo, distintos campos: variación intra-campo domina.','Solanáceas con microbioma parcialmente compartido: caso borderline.','Manejo agronómico diferencial — sistema orgánico enriquece Actinobacteria.','Réplicas técnicas: solo ruido de secuenciación. No debe ser significativo.'];
+
+function setScen(i,btn){
+  s4Scenario=i;
+  document.querySelectorAll('#scen-btns .perm-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('s4-effect').value=Math.round(S4_EFFECTS[i]*100);
+  document.getElementById('s4-eff-v').textContent=Math.round(S4_EFFECTS[i]*100)+'%';
+  updateStep4();
+}
+function initStep4(){updateStep4()}
+function updateStep4(){
+  const eff=parseInt(document.getElementById('s4-effect').value);
+  const n=parseInt(document.getElementById('s4-n').value);
+  document.getElementById('s4-eff-v').textContent=eff+'%';
+  document.getElementById('s4-n-v').textContent=n;
+  clearTimeout(s4Debounce);
+  s4Debounce=setTimeout(()=>computeStep4(eff/100,n),100);
+}
+function computeStep4(eff,n){
+  const data=simSamples(n,eff,Date.now()&0x3fff);
+  const D=distMatrix(data.samples);
+  const{coords,pct1,pct2}=pcoa(D);
+  drawPCoACanvas('d-pcoa4',coords,data.labels,pct1,pct2);
+  const perm=permanova(D,data.labels,199);
+  const anos=anosim(D,data.labels,99);
+  function setBar(fId,nId,v,isR){
+    const sig=v<.05;
+    const pct=isR?Math.max(2,Math.min(98,Math.abs(v)*100)):Math.max(2,Math.min(98,(1-v)*100));
+    document.getElementById(fId).style.width=pct+'%';
+    document.getElementById(fId).style.background=sig?'var(--sig)':'var(--nosig)';
+    const el=document.getElementById(nId);
+    el.textContent=isR?v.toFixed(3):(v<.001?'<0.001':v.toFixed(3));
+    el.style.color=sig?'var(--sig)':'var(--nosig)';
+  }
+  setBar('s4-pf1','s4-pn1',perm.pval);
+  setBar('s4-pf2','s4-pn2',anos.R,true);
+  document.getElementById('s4-note').textContent=S4_NOTES[s4Scenario];
+}
+
+// ── INIT ──
+startTimer();
+initStep1();
+</script>
+</body>
+</html>

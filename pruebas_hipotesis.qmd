@@ -57,6 +57,18 @@ Si las etiquetas no importan (H₀ cierta), revolverlas no cambia mucho el estad
 
 : Pruebas que calcula el laboratorio.
 
+## Actividad guiada
+
+Una actividad de **30 minutos en 4 partes**: intuición, H₀ y valor *p*, PERMANOVA a fondo y exploración libre. Cada parte tiene una guía a la izquierda, un panel interactivo a la derecha y un temporizador.
+
+::: {.callout-tip}
+## 🧭 Abrir la actividad guiada
+
+<a href="interactivos/pruebas_hipotesis_actividad.html" target="_blank" class="btn btn-primary btn-lg" role="button">Abrir la actividad en una pestaña nueva ↗</a>
+:::
+
+La actividad usa **datos simulados**, igual que el laboratorio de la siguiente sección. Se ve mejor en una pantalla de computadora: en pantallas angostas se oculta el panel interactivo.
+
 ## El laboratorio
 
 ::: {.callout-warning}
