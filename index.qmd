@@ -46,7 +46,7 @@ Analizamos comunidades microbianas de la **rizósfera de cultivos** (el suelo qu
 
 ### Agenda {#agenda}
 
-Las sesiones de lunes a viernes son de **15:00 a 18:30 h**, con receso de **16:30 a 17:00 h**. El miércoles 2 de diciembre no hay sesión. Las presentaciones finales son el sábado 5, de **9:00 a 12:30 h**.
+Las sesiones de lunes a jueves son de **15:00 a 18:30 h**, con receso de **16:30 a 17:00 h**. El viernes 4 de diciembre no hay sesión. Las presentaciones finales son el sábado 5, de **9:00 a 12:30 h**.
 
 Cada día, la **última media hora a una hora** se dedica a que los equipos avancen en su [proyecto](proyecto.qmd).
 
@@ -74,7 +74,7 @@ Cada día, la **última media hora a una hora** se dedica a que los equipos avan
 | 17:00 – 17:30 | Transformación composicional | - |
 | 17:30 – 18:30 | Avance del proyecto | [Proyecto](proyecto.qmd) |
 
-#### Jueves 3 de diciembre: Clustering
+#### Miércoles 2 de diciembre: Clustering
 
 **Instructor:** David
 
@@ -85,7 +85,7 @@ Cada día, la **última media hora a una hora** se dedica a que los equipos avan
 | 17:00 – 17:30 | Técnicas de clustering: k-means, silhouette y ¿planta o estudio? | [Técnicas de clustering](clustering.qmd) |
 | 17:30 – 18:30 | Avance del proyecto | [Proyecto](proyecto.qmd) |
 
-#### Viernes 4 de diciembre: Análisis topológico
+#### Jueves 3 de diciembre: Análisis topológico
 
 **Instructores:** Haydeé, Alejandro
 

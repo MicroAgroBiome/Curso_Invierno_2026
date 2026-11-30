@@ -13,8 +13,8 @@ Curso del proyecto **MicroAgroBiome** en la [**Segunda Escuela Michoacana de Bio
 
 | | |
 |---|---|
-| 📆 **Fechas** | 30 de noviembre al 5 de diciembre de 2026 (sin sesión el miércoles 2) |
-| 🕒 **Horario** | Lunes, martes, jueves y viernes, 15:00–18:30 h (receso 16:30–17:00 h) · Sábado 5, 9:00–12:30 h (presentaciones) · Hora de la Ciudad de México |
+| 📆 **Fechas** | 30 de noviembre al 5 de diciembre de 2026 (sin sesión el viernes 4) |
+| 🕒 **Horario** | Lunes a jueves, 15:00–18:30 h (receso 16:30–17:00 h) · Sábado 5, 9:00–12:30 h (presentaciones) · Hora de la Ciudad de México |
 | ⏱️ **Duración** | 12 horas |
 | 🏢 **Modalidad** | Híbrida · Centro de Ciencias Matemáticas, UNAM |
 | 🗣️ **Idioma** | Español |
@@ -65,8 +65,8 @@ A estudiantes y profesionales de biología, matemáticas, ciencias de datos y á
 |---|---|
 | **Lunes 30** | Bienvenida · Mapa del tesoro · Pruebas de hipótesis · Introducción a los datos · Inicio del proyecto |
 | **Martes 1** | Transformación composicional · Proyecto |
-| **Jueves 3** | Técnicas de clustering · Proyecto |
-| **Viernes 4** | Redes de coocurrencia y TDA · Integración del proyecto |
+| **Miércoles 2** | Técnicas de clustering · Proyecto |
+| **Jueves 3** | Redes de coocurrencia y TDA · Integración del proyecto |
 | **Sábado 5** | Presentaciones de los proyectos por equipo |
 
 La agenda por horas está en el libro: [Información general → Agenda](https://microagrobiome.github.io/Curso_Invierno_2026/index.html#agenda).
@@ -80,13 +80,12 @@ La agenda por horas está en el libro: [Información general → Agenda](https:/
 | 3 · [Pruebas de hipótesis en microbiomas](https://microagrobiome.github.io/Curso_Invierno_2026/pruebas_hipotesis.html) | Actividad interactiva (datos simulados) | — |
 | 4 · [Transformación composicional](https://microagrobiome.github.io/Curso_Invierno_2026/composicional.html) | Lección con notebook | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MicroAgroBiome/Curso_Invierno_2026/blob/main/notebooks/composicional_transformacion.ipynb) |
 | 5 · [Técnicas de clustering](https://microagrobiome.github.io/Curso_Invierno_2026/clustering.html) | Lección con notebook | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MicroAgroBiome/Curso_Invierno_2026/blob/main/notebooks/participante/clustering.ipynb) |
+| 6 · [Redes de coocurrencia y TDA](https://microagrobiome.github.io/Curso_Invierno_2026/tda.html) | Lección con notebook | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MicroAgroBiome/Curso_Invierno_2026/blob/main/notebooks/tda.ipynb) |
 | [Proyecto del curso](https://microagrobiome.github.io/Curso_Invierno_2026/proyecto.html) | Trabajo en equipo | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MicroAgroBiome/Curso_Invierno_2026/blob/main/notebooks/proyecto_maiz.ipynb) |
-
-⚐ Falta el capítulo de redes y TDA (viernes).
 
 ### Cómo se enseña
 
-Las lecciones con notebook siguen la **codificación en vivo participativa** de [The Carpentries](https://carpentries.org/): el instructor escribe el código en pantalla y los participantes lo escriben al mismo tiempo. Por eso hay dos versiones de cada notebook:
+Las lecciones con notebook siguen la **codificación en vivo participativa** de [The Carpentries](https://carpentries.org/): el instructor escribe el código en pantalla y los participantes lo escriben al mismo tiempo. Por eso *Introducción a los datos* y *Técnicas de clustering* tienen dos versiones de su notebook (*Transformación composicional* y *Redes y TDA* tienen una sola versión, completa):
 
 - **Notebook del participante** (`notebooks/participante/`): las celdas que se escriben en clase vienen vacías, con un comentario guía `# ⌨️`. Hay celdas de rescate **🛟** para ponerse al día si alguien se atrasa. **Es el que se abre en clase.**
 - **Notebook completo** (`notebooks/`): todo el código ejecutado, con sus figuras. Es la fuente del libro y sirve de referencia.
@@ -127,12 +126,13 @@ pip install -r requirements.txt
 
 Abre `notebooks/participante/intro_datos.ipynb` en VSCode o Jupyter y ejecuta la celda de Setup: debe mostrar `Entorno: Local (VSCode)`.
 
-Librerías principales: `pandas`, `numpy`, `scikit-bio`, `biom-format`, `scikit-learn`, `scipy`, `matplotlib`, `seaborn` (versiones en `requirements.txt`).
+Librerías principales: `pandas`, `numpy`, `scikit-bio`, `biom-format`, `scikit-learn`, `scipy`, `matplotlib`, `seaborn`, `gudhi`, `networkx` (versiones en `requirements.txt`).
 
 ## Estructura del repositorio
 
 ```
 ├── _quarto.yml              # Configuración del libro (capítulos, autores, formato)
+├── _brand.yml               # Identidad gráfica (colores y tipografías del manual de MicroAgroBiome)
 ├── _variables.yml           # URL del repositorio para los botones de Colab (un solo lugar)
 ├── index.qmd                # Información general, agenda, requisitos, citar
 ├── dinamica_trabajo.qmd     # Dinámica de clase; guía para instructores
@@ -140,19 +140,27 @@ Librerías principales: `pandas`, `numpy`, `scikit-bio`, `biom-format`, `scikit-
 ├── mapa_del_tesoro.qmd      # Actividad interactiva
 ├── intro_datos.qmd          # Introducción a los datos
 ├── pruebas_hipotesis.qmd    # Actividad interactiva
-├── clustering.qmd           # Clustering
+├── composicional.qmd        # Transformación composicional
+├── clustering.qmd           # Técnicas de clustering
+├── tda.qmd                  # Redes de coocurrencia y TDA
 ├── interactivos/            # Páginas HTML de las actividades interactivas
 ├── notebooks/
-│   ├── intro_datos.ipynb   # Notebook completo (fuente; ejecutado)
+│   ├── intro_datos.ipynb                    # Notebooks completos (fuente del libro; ejecutados)
 │   ├── clustering.ipynb
+│   ├── composicional_transformacion.ipynb
+│   ├── composicional_clasificacion.ipynb
+│   ├── composicional_caso_real.ipynb
+│   ├── tda.ipynb
 │   ├── proyecto_maiz.ipynb                  # Notebook inicial del proyecto
+│   ├── 00_template.ipynb                    # Plantilla para notebooks nuevos
 │   └── participante/                        # Notebooks del participante (GENERADOS)
-├── datos/                   # subset.zip, subset_proyecto.zip
+├── src/microagro_coda/      # Funciones de apoyo del capítulo composicional
+├── datos/                   # subset.zip, subset_proyecto.zip, composicional.zip
 ├── scripts/
 │   ├── 02_make_subset.py                 # Genera los subconjuntos de datos
 │   ├── 03_variables_por_studio.py        # Explora las variables de metadatos por estudio
 │   └── generar_notebook_participante.py  # Genera notebooks/participante/
-├── logos/, styles.css, references.bib
+├── logos/, flyer/, styles.css, references.bib
 ├── requirements.txt
 └── docs/                    # Libro renderizado (GitHub Pages) — NO editar a mano
 ```
@@ -172,13 +180,11 @@ El flujo completo está en el libro: [Dinámica de trabajo → Para instructores
    Las celdas de ejercicio fallan a propósito (`TU_CODIGO_AQUI`); por eso se usa `--allow-errors`.
 3. Nunca edites `notebooks/participante/` a mano.
 4. Revisa con `quarto preview`. El libro **no ejecuta código**: usa `{{< embed >}}` con las salidas guardadas, así que renderizar no requiere Python ni los datos.
-5. **No hagas commit de `docs/`** en tu rama. Antes de cada commit:
+5. **No hagas commit de `docs/`** en tu rama: el sitio lo genera y publica David (responsable del libro) antes de integrar a `main`. Antes de cada commit, descarta lo que genere `quarto preview`:
 
    ```bash
    git restore docs/ && git clean -fd docs/
    ```
-
-   El render que se publica se hace solo en `main`, después del merge.
 6. Para probar los botones de Colab antes del merge, cambia `blob/main/` por `blob/<tu-rama>/` en la URL (sin modificar `_variables.yml`).
 7. Para generar otro subconjunto de datos usa `scripts/02_make_subset.py` con su propio `--out-dir`, para no sobrescribir `datos/subset/`.
 
