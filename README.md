@@ -56,7 +56,7 @@ A estudiantes y profesionales de biología, matemáticas, ciencias de datos y á
 
 ### Créditos
 
-- **Mónica de Jesús Rodríguez González**: divulgación del proyecto MicroAgroBiome; ilustraciones y diseño de la identidad gráfica del curso ([LinkedIn](https://www.linkedin.com/in/m%C3%B3nica-de-jes%C3%BAs-rodr%C3%ADguez-gonz%C3%A1lez-8703a5124/)).
+- **MC. Mónica de Jesús Rodríguez González**: divulgación del proyecto MicroAgroBiome; ilustraciones y diseño de la identidad gráfica del curso ([LinkedIn](https://www.linkedin.com/in/m%C3%B3nica-de-jes%C3%BAs-rodr%C3%ADguez-gonz%C3%A1lez-8703a5124/)).
 - **Dra. Evelia Coss**: plantilla original en Quarto sobre la que se construyó este libro ([página web](https://eveliacoss.github.io/)).
 
 ## Programa

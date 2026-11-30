@@ -16,12 +16,12 @@ Este curso forma parte de la [**Segunda Escuela Michoacana de Biología Matemát
 - **Dra. Nelly Sélem Mojica** – Investigadora del Centro de Ciencias Matemáticas, UNAM Campus Morelia. [Página web](https://matmor.unam.mx/personal/investigadores/nselem), [nselem\@matmor.unam.mx](mailto:nselem@matmor.unam.mx)
 - **MC. Rafael Pérez-Estrada** – Profesor Ordinario de Asignatura de la ENES-Morelia, UNAM. [LinkedIn](https://www.linkedin.com/in/rafa-pe/), [rafaelpe\@matmor.unam.mx](mailto:rafaelpe@matmor.unam.mx)
 - **Dra. Haydeé Peruyero** – Profesora Investigadora de la ENES-Juriquilla UNAM, RLadies Morelia. [Página web](https://haydeeperuyero.github.io/), [haydeeperuyero\@unam.mx](mailto:haydeeperuyero@unam.mx)
-- **MC. David Alberto García Estrada** – Técnico Titular "C", Centro de Investigación en Materiales Avanzados ([CIMAV](https://cimav.edu.mx/)), [david.garcia\@cimav.edu.mx](mailto:david.garcia@cimav.edu.mx)
+- **MC. David Alberto García Estrada** – Técnico Titular "C", Centro de Investigación en Materiales Avanzados ([CIMAV](https://cimav.edu.mx/)). [LinkedIn](https://www.linkedin.com/in/davidalbertoge/), [david.garcia\@cimav.edu.mx](mailto:david.garcia@cimav.edu.mx)
 - **Dr. Manuel Alejandro Ucan Puc** – Profesor Investigador de la Escuela de Ingeniería y Ciencias, [Tecnológico de Monterrey](https://research.tec.mx/vivo-tec/), [alejandro.ucan-puc\@tec.mx](mailto:alejandro.ucan-puc@tec.mx)
 
 #### Créditos
 
-- **Mónica de Jesús Rodríguez González** – Divulgación del proyecto MicroAgroBiome; ilustraciones y diseño de la identidad gráfica del curso. [LinkedIn](https://www.linkedin.com/in/m%C3%B3nica-de-jes%C3%BAs-rodr%C3%ADguez-gonz%C3%A1lez-8703a5124/)
+- **MC. Mónica de Jesús Rodríguez González** – Divulgación del proyecto MicroAgroBiome; ilustraciones y diseño de la identidad gráfica del curso. [LinkedIn](https://www.linkedin.com/in/m%C3%B3nica-de-jes%C3%BAs-rodr%C3%ADguez-gonz%C3%A1lez-8703a5124/)
 - **Dra. Evelia Coss** – Plantilla original en Quarto sobre la que se construyó este libro. [Página web](https://eveliacoss.github.io/)
 
 #### Objetivo
