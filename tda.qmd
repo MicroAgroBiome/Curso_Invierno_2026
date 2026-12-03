@@ -4,7 +4,7 @@ format: html
 notebook-links: true
 ---
 
-> **Instructor:** Haydee Peyurero, Alejandro Ucan-Puc · \~3 h (día 4, incluye un descanso)
+> **Instructor:** Haydeé Peyurero, Alejandro Ucan-Puc · \~3 h (día 4, incluye un descanso)
 
 ::: {.callout-note .questions}
 ## Preguntas
@@ -75,7 +75,7 @@ Agrupamos características con la misma etiqueta de género; las etiquetas ausen
 
 {{< embed notebooks/leccion04_TDA_v2.ipynb#l4-abundancias-relativas-por-genero-tomate echo=true >}}
 
-Notemos que la abundancia relativa de los géneros varía entre plantas y entre países. Por ejemplo, el género *Pseudomonas* es menos abundante en tomate que en maíz, mientras que *Sphingonomas* es más abundante en el tomate que en el resto de las plantas presentes. Dada la variabilidad de abundancias en las muestras de tomate, nos interesa analizar estas.
+Notemos que la abundancia relativa de los géneros varía entre plantas y entre países. Por ejemplo, el género *Pseudomonas* es menos abundante en tomate que en maíz, mientras que *Sphingomonas* es más abundante en el tomate que en el resto de las plantas presentes. Dada la variabilidad de abundancias en las muestras de tomate, nos interesa analizar estas.
 
 ### Perfiles de las muestras de tomate por país
 
@@ -165,7 +165,7 @@ Esta función nos permite construir un complejo simplicial Vietoris-Rips a parti
 
 {{< embed notebooks/leccion04_TDA_v2.ipynb#l4-TDA-braycurtis-tomato echo=true >}}
 
-Del diagrama podemos observar que no existen ciclos persistentes en la red de similitud. Lo que indica que estas muestras de Tomate presentan una estructura muy cercana a un árbol, lo que sugiere que los microorganismos presentes en estas muestras están altamente organizados y presentan una estructura jerárquica. Esto podría indicar que los microorganismos presentes en estas muestras tienen una relación simbiótica o mutualista, lo que podría ser beneficioso para la planta de Tomate.
+En el diagrama de persistencia no se observan clases de homología de dimensión uno con persistencia positiva. Por lo tanto, para esta filtración y este conjunto de datos, la información topológica observada se concentra en la dimensión cero, que describe cómo se conectan progresivamente las muestras conforme aumenta el umbral de disimilitud.
 
 ## Fundamentos de las Redes de Coocurrencia
 
@@ -223,7 +223,8 @@ Tomemos como ejemplo a los datos de `South Africa`. Calculamos el diagrama de pe
 
 {{< embed notebooks/leccion04_TDA_v2.ipynb#l4-TDA-corr-distance-matrices-south-africa echo=true >}}
 
-Podemos observar que tanto los diagramas de persistencia absoluta y positiva presentan un patrón similar, con un ciclo de baja persistena lo que podría indicar que hay una estructura cíclica en la red pero no muy robusta. Por otro lado, el diagrama de persistencia negativa presentan multiples ciclos de alta persistencia, lo que sugiere que hay una estructura cíclica más robusta en la red de coocurrencia negativa. Esto podría indicar que las relaciones negativas entre los géneros microbianos son más estables y persistentes al cambio de parámetros de Spearman, lo que podría tener implicaciones importantes para la dinámica de la comunidad microbiana en las muestras de tomate.
+Podemos observar que tanto los diagramas de persistencia absoluta y positiva presentan un patrón similar, con un ciclo de baja persistena lo que podría indicar que hay una estructura cíclica en la red pero no muy robusta. La filtración basada en asociaciones negativas presenta clases de homología de dimensión uno con mayor persistencia. Esto indica que ciertas estructuras topológicas permanecen durante un intervalo más amplio de valores del parámetro de filtración. Su interpretación biológica requiere análisis adicionales.
+
 
 ::: {.callout-tip .challenge}
 ## ✏️ Ejercicio 3: ¿Y los demás países? (5 min)
@@ -255,7 +256,7 @@ La distancia de Wasserstein compara diagramas de persistencia; **no mide directa
 2.  Abundancias relativas son composicionales y pueden inducir asociaciones espurias; para inferir asociaciones microbianas serían preferibles enfoques especializados y validación independiente.
 3.  Posibles variables de confusión (suelo, ubicación específica, lote, metodología de secuenciación, profundidad y procesamiento).
 4.  Elección de nivel taxonómico (género) y de umbrales visuales; revisar sensibilidad.
-5.  La filtración de Vietoris–Rips usa qué métrica.
+5.  Dependencia de la medida de disimilitud utilizada para construir la filtración de Vietoris–Rips; diferentes medidas pueden generar distintas estructuras topológicas, por lo que es importante evaluar la sensibilidad de los resultados.
 
 ### Preguntas para discutir en el taller
 

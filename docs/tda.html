@@ -394,7 +394,7 @@ window.Quarto = {
 
 
 <blockquote class="blockquote">
-<p><strong>Instructor:</strong> Haydee Peyurero, Alejandro Ucan-Puc · ~3 h (día 4, incluye un descanso)</p>
+<p><strong>Instructor:</strong> Haydeé Peyurero, Alejandro Ucan-Puc · ~3 h (día 4, incluye un descanso)</p>
 </blockquote>
 <div class="questions callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1107,7 +1107,7 @@ Taxonomía: 2129 taxones</code></pre>
 </div>
 </div>
 </div>
-<p>Notemos que la abundancia relativa de los géneros varía entre plantas y entre países. Por ejemplo, el género <em>Pseudomonas</em> es menos abundante en tomate que en maíz, mientras que <em>Sphingonomas</em> es más abundante en el tomate que en el resto de las plantas presentes. Dada la variabilidad de abundancias en las muestras de tomate, nos interesa analizar estas.</p>
+<p>Notemos que la abundancia relativa de los géneros varía entre plantas y entre países. Por ejemplo, el género <em>Pseudomonas</em> es menos abundante en tomate que en maíz, mientras que <em>Sphingomonas</em> es más abundante en el tomate que en el resto de las plantas presentes. Dada la variabilidad de abundancias en las muestras de tomate, nos interesa analizar estas.</p>
 <section id="perfiles-de-las-muestras-de-tomate-por-país" class="level3" data-number="6.2.1">
 <h3 data-number="6.2.1" class="anchored" data-anchor-id="perfiles-de-las-muestras-de-tomate-por-país"><span class="header-section-number">6.2.1</span> Perfiles de las muestras de tomate por país</h3>
 <p>Veamos la distribución de abundancias de los 10 generos más abundantes en las muestras de tomate, agrupadas por país:</p>
@@ -1600,7 +1600,7 @@ Código de barras guardado en: /Users/alejandroucan/Documents/GitHub/MicroAgroBi
 </div>
 </div>
 </div>
-<p>Del diagrama podemos observar que no existen ciclos persistentes en la red de similitud. Lo que indica que estas muestras de Tomate presentan una estructura muy cercana a un árbol, lo que sugiere que los microorganismos presentes en estas muestras están altamente organizados y presentan una estructura jerárquica. Esto podría indicar que los microorganismos presentes en estas muestras tienen una relación simbiótica o mutualista, lo que podría ser beneficioso para la planta de Tomate.</p>
+<p>En el diagrama de persistencia no se observan clases de homología de dimensión uno con persistencia positiva. Por lo tanto, para esta filtración y este conjunto de datos, la información topológica observada se concentra en la dimensión cero, que describe cómo se conectan progresivamente las muestras conforme aumenta el umbral de disimilitud.</p>
 </section>
 </section>
 </section>
@@ -1955,7 +1955,7 @@ Diagramas generados: 3</code></pre>
 </div>
 </div>
 </div>
-<p>Podemos observar que tanto los diagramas de persistencia absoluta y positiva presentan un patrón similar, con un ciclo de baja persistena lo que podría indicar que hay una estructura cíclica en la red pero no muy robusta. Por otro lado, el diagrama de persistencia negativa presentan multiples ciclos de alta persistencia, lo que sugiere que hay una estructura cíclica más robusta en la red de coocurrencia negativa. Esto podría indicar que las relaciones negativas entre los géneros microbianos son más estables y persistentes al cambio de parámetros de Spearman, lo que podría tener implicaciones importantes para la dinámica de la comunidad microbiana en las muestras de tomate.</p>
+<p>Podemos observar que tanto los diagramas de persistencia absoluta y positiva presentan un patrón similar, con un ciclo de baja persistena lo que podría indicar que hay una estructura cíclica en la red pero no muy robusta. La filtración basada en asociaciones negativas presenta clases de homología de dimensión uno con mayor persistencia. Esto indica que ciertas estructuras topológicas permanecen durante un intervalo más amplio de valores del parámetro de filtración. Su interpretación biológica requiere análisis adicionales.</p>
 <div class="challenge callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2147,7 +2147,7 @@ Wasserstein matrices saved to: /Users/alejandroucan/Documents/GitHub/MicroAgroBi
 <li>Abundancias relativas son composicionales y pueden inducir asociaciones espurias; para inferir asociaciones microbianas serían preferibles enfoques especializados y validación independiente.</li>
 <li>Posibles variables de confusión (suelo, ubicación específica, lote, metodología de secuenciación, profundidad y procesamiento).</li>
 <li>Elección de nivel taxonómico (género) y de umbrales visuales; revisar sensibilidad.</li>
-<li>La filtración de Vietoris–Rips usa qué métrica.</li>
+<li>Dependencia de la medida de disimilitud utilizada para construir la filtración de Vietoris–Rips; diferentes medidas pueden generar distintas estructuras topológicas, por lo que es importante evaluar la sensibilidad de los resultados.</li>
 </ol>
 </section>
 <section id="preguntas-para-discutir-en-el-taller" class="level3" data-number="6.7.3">
