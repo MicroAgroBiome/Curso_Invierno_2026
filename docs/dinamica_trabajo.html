@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-e5bcdb3a787ab268c756645007037576.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-099cf0bfe2c14f3eaf5085d88cbd1f95.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-c2626c55c5657b5fa6dff7cc72a39e79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-099cf0bfe2c14f3eaf5085d88cbd1f95.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2bfac9434b0f0f7fc2ce18436e8e01b5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-3af5fe95bd32ece2d7f27ee0ddc2f10c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2bfac9434b0f0f7fc2ce18436e8e01b5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -310,6 +310,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#lunes-30-introducción-a-los-datos" id="toc-lunes-30-introducción-a-los-datos" class="nav-link" data-scroll-target="#lunes-30-introducción-a-los-datos">Lunes 30 · Introducción a los datos</a></li>
   <li><a href="#miércoles-2-técnicas-de-clustering" id="toc-miércoles-2-técnicas-de-clustering" class="nav-link" data-scroll-target="#miércoles-2-técnicas-de-clustering">Miércoles 2 · Técnicas de clustering</a></li>
+  <li><a href="#jueves-3-uso-de-análisis-topológico-de-datos-tda-en-datos-biológicos" id="toc-jueves-3-uso-de-análisis-topológico-de-datos-tda-en-datos-biológicos" class="nav-link" data-scroll-target="#jueves-3-uso-de-análisis-topológico-de-datos-tda-en-datos-biológicos">Jueves 3 · Uso de Análisis Topológico de Datos (TDA) en Datos Biológicos</a></li>
   </ul></li>
   <li><a href="#continuidad-entre-sesiones" id="toc-continuidad-entre-sesiones" class="nav-link" data-scroll-target="#continuidad-entre-sesiones">Continuidad entre sesiones</a></li>
   <li><a href="#si-algo-falla" id="toc-si-algo-falla" class="nav-link" data-scroll-target="#si-algo-falla">Si algo falla</a></li>
@@ -483,7 +484,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <table class="caption-top table">
 <colgroup>
 <col style="width: 27%">
-<col style="width: 45%">
+<col style="width: 44%">
 <col style="width: 27%">
 </colgroup>
 <thead>
@@ -568,7 +569,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <table class="caption-top table">
 <colgroup>
 <col style="width: 27%">
-<col style="width: 45%">
+<col style="width: 44%">
 <col style="width: 27%">
 </colgroup>
 <thead>
@@ -638,6 +639,95 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>🧩 Proyecto</td>
 <td style="text-align: center;">Comparación entre comunidades del maíz</td>
 <td>60 min</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="jueves-3-uso-de-análisis-topológico-de-datos-tda-en-datos-biológicos" class="level3">
+<h3 class="anchored" data-anchor-id="jueves-3-uso-de-análisis-topológico-de-datos-tda-en-datos-biológicos">Jueves 3 · Uso de Análisis Topológico de Datos (TDA) en Datos Biológicos</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 44%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Bloque</th>
+<th style="text-align: center;">Contenido</th>
+<th>Tiempo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>🔧 Setup</td>
+<td style="text-align: center;">Entorno, carga de datos, metadatos y repaso de abundancias relativas</td>
+<td>10 min</td>
+</tr>
+<tr class="even">
+<td>📖 Sección 1</td>
+<td style="text-align: center;">Exploración de abundancias de tomate por país</td>
+<td>10 min</td>
+</tr>
+<tr class="odd">
+<td>📖 Sección 2</td>
+<td style="text-align: center;">Bray-Curtis y red de similitud entre muestras (⌨️ + 🔮)</td>
+<td>15 min</td>
+</tr>
+<tr class="even">
+<td>✏️ Ejercicio 1</td>
+<td style="text-align: center;">Comparar grafos con distintos umbrales de disimilitud</td>
+<td>5 min</td>
+</tr>
+<tr class="odd">
+<td>📖 Sección 3</td>
+<td style="text-align: center;">Complejos simpliciales, Vietoris-Rips y homología persistente</td>
+<td>25 min</td>
+</tr>
+<tr class="even">
+<td>☕ Descanso</td>
+<td style="text-align: center;">Pausa</td>
+<td>10 min</td>
+</tr>
+<tr class="odd">
+<td>📖 Sección 4</td>
+<td style="text-align: center;">Correlación de Spearman y transformaciones a disimilitud</td>
+<td>15 min</td>
+</tr>
+<tr class="even">
+<td>📖 Sección 5</td>
+<td style="text-align: center;">Construcción de grafos de coocurrencia por país (⌨️ + 🔮)</td>
+<td>15 min</td>
+</tr>
+<tr class="odd">
+<td>✏️ Ejercicio 2</td>
+<td style="text-align: center;">Generar los grafos de los países restantes</td>
+<td>5 min</td>
+</tr>
+<tr class="even">
+<td>📖 Sección 6</td>
+<td style="text-align: center;">TDA aplicado a redes de coocurrencia</td>
+<td>20 min</td>
+</tr>
+<tr class="odd">
+<td>✏️ Ejercicio 3</td>
+<td style="text-align: center;">Comparar la topología de las redes entre países</td>
+<td>5 min</td>
+</tr>
+<tr class="even">
+<td>📖 Sección 7</td>
+<td style="text-align: center;">Comparación de diagramas mediante distancia de Wasserstein</td>
+<td>15 min</td>
+</tr>
+<tr class="odd">
+<td>📊 Resumen</td>
+<td style="text-align: center;">Interpretación, conclusiones y limitaciones</td>
+<td>10 min</td>
+</tr>
+<tr class="even">
+<td>🧩 Proyecto</td>
+<td style="text-align: center;">Aplicar redes y TDA a las comunidades del maíz</td>
+<td>50 min</td>
 </tr>
 </tbody>
 </table>
